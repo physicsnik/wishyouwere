@@ -1,0 +1,4 @@
+- `[/]` Fix deprecated icons and redundant conditionals in AlbumScreen.kt and PlayScreen.kt
+- `[ ]` Enhance accessibility content descriptions
+- `[ ]` Add unit tests for GameLogic (GeoMath & Scoring)
+- `[ ]` Build and run tests

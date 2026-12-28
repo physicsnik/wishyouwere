@@ -1,0 +1,607 @@
+{
+  "schemaVersion": 2,
+  "epochDate": "2026-12-25",
+  "cardsPerIssue": 5,
+  "issues": [
+    {
+      "issueNumber": 1,
+      "date": "2026-12-25",
+      "title": "Postcards from Four Horizons",
+      "cardIds": [
+        "pt-lisbon-alfama-tram-01",
+        "jp-kyoto-kamogawa-01",
+        "ch-zermatt-ridge-01",
+        "ma-marrakech-koutoubia-01",
+        "is-vik-coast-01"
+      ]
+    },
+    {
+      "issueNumber": 2,
+      "date": "2026-12-26",
+      "title": "Salt, Stone & Twilight",
+      "cardIds": [
+        "gr-santorini-oia-01",
+        "eg-giza-dunes-01",
+        "au-sydney-harbour-01",
+        "pe-cusco-andes-01",
+        "us-nyc-bridge-01"
+      ]
+    },
+    {
+      "issueNumber": 3,
+      "date": "2026-12-27",
+      "title": "Amber Domes & Gables",
+      "cardIds": [
+        "br-rio-sugarloaf-01",
+        "in-agra-marble-dome-01",
+        "th-krabi-railay-01",
+        "jo-petra-siq-01",
+        "ke-amboseli-savanna-01"
+      ]
+    },
+    {
+      "issueNumber": 4,
+      "date": "2026-12-28",
+      "title": "Canyons, Passages & Indigo Light",
+      "cardIds": [
+        "za-capetown-table-01",
+        "ca-banff-moraine-01",
+        "mx-guanajuato-hills-01",
+        "nz-milford-fjord-01",
+        "tr-cappadocia-balloons-01"
+      ]
+    },
+    {
+      "issueNumber": 5,
+      "date": "2026-12-29",
+      "title": "Notes from Silver Gables",
+      "cardIds": [
+        "fr-paris-01",
+        "jp-sapporo-01",
+        "ca-churchill-01",
+        "ar-mendoza-01",
+        "et-lalibela-01"
+      ]
+    },
+    {
+      "issueNumber": 6,
+      "date": "2026-12-30",
+      "title": "Limestone Vistas & Lagoons",
+      "cardIds": [
+        "cz-prague-01",
+        "vn-hoi-an-01",
+        "gt-lake-atitlan-01",
+        "ve-canaima-01",
+        "tn-tunis-01"
+      ]
+    },
+    {
+      "issueNumber": 7,
+      "date": "2026-12-31",
+      "title": "Stairs, Bells & Crisp Light",
+      "cardIds": [
+        "hu-budapest-01",
+        "mm-bagan-01",
+        "pa-panama-city-01",
+        "uy-colonia-del-sacramento-01",
+        "fj-nadi-01"
+      ]
+    },
+    {
+      "issueNumber": 8,
+      "date": "2027-01-01",
+      "title": "Notes from Cobalt Tides",
+      "cardIds": [
+        "kr-seoul-01",
+        "it-milan-01",
+        "cr-la-fortuna-01",
+        "cl-valparaiso-01",
+        "tz-zanzibar-01"
+      ]
+    },
+    {
+      "issueNumber": 9,
+      "date": "2027-01-02",
+      "title": "Mist-Bound Meadows & Glaciers",
+      "cardIds": [
+        "kh-siem-reap-01",
+        "es-valencia-01",
+        "pr-san-juan-01",
+        "nc-noumea-01",
+        "mu-port-louis-01"
+      ]
+    },
+    {
+      "issueNumber": 10,
+      "date": "2027-01-03",
+      "title": "Bazaars, Horizons & Coral Light",
+      "cardIds": [
+        "sg-singapore-01",
+        "fi-helsinki-01",
+        "cw-willemstad-01",
+        "co-medellin-01",
+        "gh-accra-01"
+      ]
+    },
+    {
+      "issueNumber": 11,
+      "date": "2027-01-04",
+      "title": "Notes from Terracotta Volcanoes",
+      "cardIds": [
+        "ae-dubai-01",
+        "nl-kinderdijk-01",
+        "cu-trinidad-01",
+        "pf-moorea-01",
+        "ec-puerto-ayora-01"
+      ]
+    },
+    {
+      "issueNumber": 12,
+      "date": "2027-01-05",
+      "title": "Verdant Ridges & Bazaars",
+      "cardIds": [
+        "gb-bath-01",
+        "ph-el-nido-01",
+        "bs-nassau-01",
+        "na-sossusvlei-01",
+        "ws-apia-01"
+      ]
+    },
+    {
+      "issueNumber": 13,
+      "date": "2027-01-06",
+      "title": "Spires, Stairs & Cedar Light",
+      "cardIds": [
+        "ie-dublin-01",
+        "cn-lijiang-01",
+        "lc-soufriere-01",
+        "bo-uyuni-01",
+        "mg-morondava-01"
+      ]
+    },
+    {
+      "issueNumber": 14,
+      "date": "2027-01-07",
+      "title": "Notes from Sunlit Canals",
+      "cardIds": [
+        "fr-nice-01",
+        "tw-taroko-01",
+        "us-anchorage-01",
+        "ck-rarotonga-01",
+        "ar-bariloche-01"
+      ]
+    },
+    {
+      "issueNumber": 15,
+      "date": "2027-01-08",
+      "title": "Pine Beacons & Peaks",
+      "cardIds": [
+        "hr-hvar-01",
+        "my-george-town-01",
+        "mx-chichen-itza-01",
+        "it-matera-01",
+        "no-longyearbyen-01"
+      ]
+    },
+    {
+      "issueNumber": 16,
+      "date": "2027-01-09",
+      "title": "Horizons, Lanterns & Gilded Light",
+      "cardIds": [
+        "at-innsbruck-01",
+        "id-raja-ampat-01",
+        "de-heidelberg-01",
+        "dk-faroe-islands-01",
+        "be-bruges-01"
+      ]
+    },
+    {
+      "issueNumber": 17,
+      "date": "2027-01-10",
+      "title": "Notes from Alabaster Harbors",
+      "cardIds": [
+        "pl-wrocaw-01",
+        "lk-sigiriya-01",
+        "ro-bucharest-01",
+        "cy-nicosia-01",
+        "sk-bratislava-01"
+      ]
+    },
+    {
+      "issueNumber": 18,
+      "date": "2027-01-11",
+      "title": "Saffron Courtyards & Oases",
+      "cardIds": [
+        "si-ljubljana-01",
+        "mn-ulaanbaatar-01",
+        "me-kotor-01",
+        "bg-sofia-01",
+        "mt-valletta-01"
+      ]
+    },
+    {
+      "issueNumber": 19,
+      "date": "2027-01-12",
+      "title": "Glaciers, Sails & Salt-Air Light",
+      "cardIds": [
+        "al-tirana-01",
+        "uz-bukhara-01",
+        "se-gothenburg-01",
+        "mk-ohrid-01",
+        "ee-tallinn-01"
+      ]
+    },
+    {
+      "issueNumber": 20,
+      "date": "2027-01-13",
+      "title": "Notes from Slate Steppes",
+      "cardIds": [
+        "mc-monaco-01",
+        "sa-alula-01",
+        "lv-riga-01",
+        "np-kathmandu-01",
+        "lt-vilnius-01"
+      ]
+    },
+    {
+      "issueNumber": 21,
+      "date": "2027-01-14",
+      "title": "Lanterns & Basalt",
+      "cardIds": [
+        "ma-chefchaouen-01",
+        "jp-kanazawa-01",
+        "it-venice-01",
+        "us-san-francisco-01",
+        "au-melbourne-01"
+      ]
+    },
+    {
+      "issueNumber": 22,
+      "date": "2027-01-15",
+      "title": "Ochre Dunes & Pines",
+      "cardIds": [
+        "ar-el-chalten-01",
+        "ma-fez-01",
+        "jp-nikko-01",
+        "it-florence-01",
+        "us-grand-canyon-01"
+      ]
+    },
+    {
+      "issueNumber": 23,
+      "date": "2027-01-16",
+      "title": "Tides & Terraces",
+      "cardIds": [
+        "au-cairns-01",
+        "ar-buenos-aires-01",
+        "eg-luxor-01",
+        "kr-gyeongju-01",
+        "it-amalfi-01"
+      ]
+    },
+    {
+      "issueNumber": 24,
+      "date": "2027-01-17",
+      "title": "Granite & Jasmine",
+      "cardIds": [
+        "us-honolulu-01",
+        "au-perth-01",
+        "cl-torres-del-paine-01",
+        "eg-aswan-01",
+        "cn-guilin-01"
+      ]
+    },
+    {
+      "issueNumber": 25,
+      "date": "2027-01-18",
+      "title": "Mists of the Valley",
+      "cardIds": [
+        "es-seville-01",
+        "us-seattle-01",
+        "nz-queenstown-01",
+        "cl-san-pedro-01",
+        "dz-constantine-01"
+      ]
+    },
+    {
+      "issueNumber": 26,
+      "date": "2027-01-19",
+      "title": "Copper Canyons",
+      "cardIds": [
+        "cn-zhangjiajie-01",
+        "es-granada-01",
+        "us-new-orleans-01",
+        "nz-auckland-01",
+        "pe-arequipa-01"
+      ]
+    },
+    {
+      "issueNumber": 27,
+      "date": "2027-01-20",
+      "title": "Cobalt Harbors",
+      "cardIds": [
+        "tn-sidi-bou-said-01",
+        "cn-hangzhou-01",
+        "es-barcelona-01",
+        "us-sedona-01",
+        "pf-bora-bora-01"
+      ]
+    },
+    {
+      "issueNumber": 28,
+      "date": "2027-01-21",
+      "title": "Volcanic Horizons",
+      "cardIds": [
+        "co-cartagena-01",
+        "sn-saint-louis-01",
+        "tw-jiufen-01",
+        "pt-porto-01",
+        "us-chicago-01"
+      ]
+    },
+    {
+      "issueNumber": 29,
+      "date": "2027-01-22",
+      "title": "Saffron & Salt",
+      "cardIds": [
+        "pg-port-moresby-01",
+        "br-fernando-de-noronha-01",
+        "cv-mindelo-01",
+        "vn-ha-long-01",
+        "fr-mont-saint-michel-01"
+      ]
+    },
+    {
+      "issueNumber": 30,
+      "date": "2027-01-23",
+      "title": "Alpine Mirrors",
+      "cardIds": [
+        "us-miami-01",
+        "br-salvador-01",
+        "gh-cape-coast-01",
+        "vn-sapa-01",
+        "fr-annecy-01"
+      ]
+    },
+    {
+      "issueNumber": 31,
+      "date": "2027-01-24",
+      "title": "Monsoon Ridges",
+      "cardIds": [
+        "ca-quebec-city-01",
+        "ec-banos-01",
+        "na-swakopmund-01",
+        "th-chiang-mai-01",
+        "de-neuschwanstein-01"
+      ]
+    },
+    {
+      "issueNumber": 32,
+      "date": "2027-01-25",
+      "title": "Coral Shallows",
+      "cardIds": [
+        "ca-vancouver-01",
+        "bo-la-paz-01",
+        "zw-victoria-falls-01",
+        "la-luang-prabang-01",
+        "de-rothenburg-01"
+      ]
+    },
+    {
+      "issueNumber": 33,
+      "date": "2027-01-26",
+      "title": "Red Earth & Spires",
+      "cardIds": [
+        "ca-halifax-01",
+        "bw-maun-01",
+        "id-ubud-01",
+        "at-hallstatt-01",
+        "mx-oaxaca-01"
+      ]
+    },
+    {
+      "issueNumber": 34,
+      "date": "2027-01-27",
+      "title": "Fjord Light",
+      "cardIds": [
+        "mz-pemba-01",
+        "id-yogyakarta-01",
+        "at-vienna-01",
+        "mx-tulum-01",
+        "ke-lamu-01"
+      ]
+    },
+    {
+      "issueNumber": 35,
+      "date": "2027-01-28",
+      "title": "Carved Stone & Sea",
+      "cardIds": [
+        "ph-banaue-01",
+        "ch-lauterbrunnen-01",
+        "bz-ambergris-01",
+        "tz-arusha-01",
+        "in-jaipur-01"
+      ]
+    },
+    {
+      "issueNumber": 36,
+      "date": "2027-01-29",
+      "title": "Southern Winds",
+      "cardIds": [
+        "nl-amsterdam-01",
+        "gl-ilulissat-01",
+        "rw-kigali-01",
+        "in-varanasi-01",
+        "gb-edinburgh-01"
+      ]
+    },
+    {
+      "issueNumber": 37,
+      "date": "2027-01-30",
+      "title": "Silk Road Twilight",
+      "cardIds": [
+        "sc-mahe-01",
+        "in-udaipur-01",
+        "gb-london-01",
+        "za-drakensberg-01",
+        "np-pokhara-01"
+      ]
+    },
+    {
+      "issueNumber": 38,
+      "date": "2027-01-31",
+      "title": "Island Silhouettes",
+      "cardIds": [
+        "no-tromso-01",
+        "bt-paro-01",
+        "no-geiranger-01",
+        "uz-samarkand-01",
+        "se-stockholm-01"
+      ]
+    },
+    {
+      "issueNumber": 39,
+      "date": "2027-02-01",
+      "title": "Highland Pass",
+      "cardIds": [
+        "kz-almaty-01",
+        "dk-copenhagen-01",
+        "om-muscat-01",
+        "is-reykjavik-01",
+        "am-yerevan-01"
+      ]
+    },
+    {
+      "issueNumber": 40,
+      "date": "2027-02-02",
+      "title": "Faraway Postmarks",
+      "cardIds": [
+        "gr-meteora-01",
+        "ge-tbilisi-01",
+        "hr-dubrovnik-01",
+        "pl-krakow-01",
+        "ro-brasov-01"
+      ]
+    },
+    {
+      "issueNumber": 41,
+      "date": "2027-02-03",
+      "title": "Ochre Gates & Alpine Light",
+      "cardIds": [
+        "ma-essaouira-01",
+        "jp-hakone-01",
+        "it-cinque-terre-01",
+        "us-boston-01",
+        "ar-ushuaia-01"
+      ]
+    },
+    {
+      "issueNumber": 42,
+      "date": "2027-02-04",
+      "title": "Sandstone & Cedar",
+      "cardIds": [
+        "eg-siwa-01",
+        "cn-dunhuang-01",
+        "fr-colmar-01",
+        "us-moab-01",
+        "au-uluru-01"
+      ]
+    },
+    {
+      "issueNumber": 43,
+      "date": "2027-02-05",
+      "title": "Mist Over Basalt",
+      "cardIds": [
+        "re-cilaos-01",
+        "cn-huangshan-01",
+        "pt-sintra-01",
+        "ca-niagara-01",
+        "nz-rotorua-01"
+      ]
+    },
+    {
+      "issueNumber": 44,
+      "date": "2027-02-06",
+      "title": "Indigo Citadels",
+      "cardIds": [
+        "tn-matmata-01",
+        "in-jodhpur-01",
+        "es-ronda-01",
+        "mx-san-miguel-01",
+        "ec-quito-01"
+      ]
+    },
+    {
+      "issueNumber": 45,
+      "date": "2027-02-07",
+      "title": "Lanterns by the Strait",
+      "cardIds": [
+        "za-hermanus-01",
+        "lk-galle-01",
+        "ch-lucerne-01",
+        "cu-havana-01",
+        "au-hobart-01"
+      ]
+    },
+    {
+      "issueNumber": 46,
+      "date": "2027-02-08",
+      "title": "Gorges & Cascades",
+      "cardIds": [
+        "na-fish-river-01",
+        "in-munnar-01",
+        "it-dolomites-01",
+        "ar-iguazu-01",
+        "vu-port-vila-01"
+      ]
+    },
+    {
+      "issueNumber": 47,
+      "date": "2027-02-09",
+      "title": "Turrets & Tidepools",
+      "cardIds": [
+        "et-gondar-01",
+        "vn-hue-01",
+        "gb-skye-01",
+        "ca-st-johns-01",
+        "pe-lima-01"
+      ]
+    },
+    {
+      "issueNumber": 48,
+      "date": "2027-02-10",
+      "title": "Volcanoes & Coral Dusk",
+      "cardIds": [
+        "ke-naivasha-01",
+        "id-labuan-bajo-01",
+        "no-lofoten-01",
+        "us-savannah-01",
+        "cl-easter-island-01"
+      ]
+    },
+    {
+      "issueNumber": 49,
+      "date": "2027-02-11",
+      "title": "Monolith & Snowline",
+      "cardIds": [
+        "ug-jinja-01",
+        "jp-takayama-01",
+        "cz-cesky-krumlov-01",
+        "us-aspen-01",
+        "co-guatape-01"
+      ]
+    },
+    {
+      "issueNumber": 50,
+      "date": "2027-02-12",
+      "title": "Silk Sands & Harbors",
+      "cardIds": [
+        "kr-jeju-01",
+        "jo-wadi-rum-01",
+        "uz-khiva-01",
+        "gr-nafplio-01",
+        "br-paraty-01"
+      ]
+    }
+  ]
+}
