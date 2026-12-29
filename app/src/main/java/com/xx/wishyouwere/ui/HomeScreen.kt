@@ -45,7 +45,10 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -102,6 +105,8 @@ fun HomeScreen(
     var selectedRegion by rememberSaveable { mutableStateOf("All") }
     var showChallengeDialog by rememberSaveable { mutableStateOf(false) }
     var challengeInput by rememberSaveable { mutableStateOf("") }
+    var titleClickCount by remember { mutableIntStateOf(0) }
+    var lastTitleClickTime by remember { mutableLongStateOf(0L) }
 
     BoxWithConstraints(
         modifier = Modifier
@@ -139,7 +144,25 @@ fun HomeScreen(
                         }
                     }
                     Spacer(modifier = Modifier.width(12.dp))
-                    Column {
+                    Column(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(8.dp))
+                            .clickable {
+                                val now = System.currentTimeMillis()
+                                if (now - lastTitleClickTime > 2500L) {
+                                    titleClickCount = 1
+                                } else {
+                                    titleClickCount++
+                                }
+                                lastTitleClickTime = now
+
+                                if (titleClickCount >= 5) {
+                                    titleClickCount = 0
+                                    onToggleAds()
+                                }
+                            }
+                            .padding(vertical = 2.dp, horizontal = 4.dp),
+                    ) {
                         Text(
                             text = "WISH YOU WERE",
                             style = MaterialTheme.typography.titleMedium,
