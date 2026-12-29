@@ -1,5 +1,6 @@
 package com.wishyouwere.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -112,6 +113,12 @@ fun WishYouWereApp() {
                 delay(1000L)
                 speedRunTimeLeft--
             }
+        }
+    }
+
+    if (screen != Screen.Home) {
+        BackHandler {
+            screen = Screen.Home
         }
     }
 
