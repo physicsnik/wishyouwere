@@ -76,6 +76,7 @@ import com.wishyouwere.app.game.LatLon
 import com.wishyouwere.app.game.Scoring
 import com.wishyouwere.app.ui.components.PostcardVisual
 import com.wishyouwere.app.ui.components.WorldMapCanvas
+import com.wishyouwere.app.ui.components.CompassDial
 import com.wishyouwere.app.ui.theme.AmberGold
 import com.wishyouwere.app.ui.theme.CardBorder
 import com.wishyouwere.app.ui.theme.CardPaper

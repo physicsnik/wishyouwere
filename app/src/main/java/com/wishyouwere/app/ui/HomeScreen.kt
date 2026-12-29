@@ -284,7 +284,7 @@ fun HomeScreen(
 
             Text(
                 text = if (selectedMode == PostcardMode.CARTOON) {
-                    "Cartoon mode runs 100% offline with 250 bundled vintage poster illustrations and a Natural Earth atlas."
+                    "Cartoon mode runs 100% offline with 300 bundled vintage poster illustrations and a Natural Earth atlas."
                 } else {
                     "Real Photos mode fetches Creative Commons & Public Domain landmark images from Wikimedia Commons."
                 },

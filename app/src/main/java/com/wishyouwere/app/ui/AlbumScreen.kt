@@ -29,6 +29,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
@@ -81,11 +83,18 @@ fun AlbumScreen(
     useMiles: Boolean,
     wikiRepo: WikimediaPhotoRepository,
     achievements: List<Achievement> = emptyList(),
+    favorites: Set<String> = emptySet(),
+    onToggleFavorite: (String) -> Unit = {},
     onSelectMode: (PostcardMode) -> Unit,
     onBack: () -> Unit,
 ) {
     var inspectedCard by remember { mutableStateOf<PostcardEntry?>(null) }
     var showAchievements by remember { mutableStateOf(false) }
+    var filterStarredOnly by remember { mutableStateOf(false) }
+
+    val displayedCards = remember(cards, filterStarredOnly, favorites) {
+        if (filterStarredOnly) cards.filter { favorites.contains(it.id) } else cards
+    }
 
     Column(
         modifier = Modifier
@@ -97,6 +106,7 @@ fun AlbumScreen(
                 .fillMaxWidth()
                 .padding(horizontal = 10.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             IconButton(onClick = onBack) {
                 Icon(
@@ -120,6 +130,21 @@ fun AlbumScreen(
             Surface(
                 modifier = Modifier
                     .clip(RoundedCornerShape(20.dp))
+                    .clickable { filterStarredOnly = !filterStarredOnly },
+                color = if (filterStarredOnly) AmberGold else CardPaper,
+                border = BorderStroke(1.dp, CardBorder),
+            ) {
+                Text(
+                    text = if (filterStarredOnly) "★ Starred" else "☆ Starred",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = if (filterStarredOnly) InkDark else InkDark,
+                    fontWeight = if (filterStarredOnly) FontWeight.Bold else FontWeight.Normal,
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                )
+            }
+            Surface(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(20.dp))
                     .clickable { showAchievements = !showAchievements },
                 color = if (showAchievements) StampTerracotta else CardPaper,
                 border = BorderStroke(1.dp, CardBorder),
@@ -128,7 +153,7 @@ fun AlbumScreen(
                     text = if (showAchievements) "Cards" else "Badges",
                     style = MaterialTheme.typography.labelSmall,
                     color = if (showAchievements) CardPaper else InkDark,
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                 )
             }
         }
@@ -220,7 +245,7 @@ fun AlbumScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxSize(),
         ) {
-            items(cards, key = { "${selectedMode.key}_${it.id}" }) { card ->
+            items(displayedCards, key = { "${selectedMode.key}_${it.id}" }) { card ->
                 val rec = records[card.id]
                 val collected = rec != null
                 Surface(
@@ -326,6 +351,8 @@ private fun AlbumDetailDialog(
     record: AlbumRecord?,
     useMiles: Boolean,
     wikiRepo: WikimediaPhotoRepository,
+    isFavorite: Boolean = false,
+    onToggleFavorite: () -> Unit = {},
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -358,8 +385,17 @@ private fun AlbumDetailDialog(
                         Text(card.city, style = MaterialTheme.typography.headlineSmall, color = InkDark)
                         Text(card.country, style = MaterialTheme.typography.bodySmall, color = InkMuted)
                     }
-                    IconButton(onClick = onDismiss) {
-                        Icon(Icons.Filled.Close, contentDescription = "Close", tint = InkDark)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = onToggleFavorite) {
+                            Icon(
+                                imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                                contentDescription = if (isFavorite) "Starred" else "Star postcard",
+                                tint = if (isFavorite) AmberGold else InkMuted,
+                            )
+                        }
+                        IconButton(onClick = onDismiss) {
+                            Icon(Icons.Filled.Close, contentDescription = "Close", tint = InkDark)
+                        }
                     }
                 }
 

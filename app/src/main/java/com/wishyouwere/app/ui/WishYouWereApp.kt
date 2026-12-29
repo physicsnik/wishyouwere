@@ -83,6 +83,7 @@ fun WishYouWereApp() {
     var selectedMode by remember { mutableStateOf(storage.getSelectedMode()) }
     var useMiles by remember { mutableStateOf(storage.getUseMiles()) }
     var soundEnabled by remember { mutableStateOf(storage.getSoundEnabled()) }
+    var favoriteCardIds by remember { mutableStateOf(storage.getFavoriteCardIds()) }
     var modeState by remember(selectedMode) { mutableStateOf(storage.loadModeState(selectedMode)) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
 
@@ -287,6 +288,8 @@ fun WishYouWereApp() {
                 useMiles = useMiles,
                 wikiRepo = wikiRepo,
                 achievements = storage.computeAchievements(selectedMode, repo.allCards(selectedMode)),
+                favorites = favoriteCardIds,
+                onToggleFavorite = { id -> favoriteCardIds = storage.toggleFavoriteCard(id) },
                 onSelectMode = { switchMode(it) },
                 onBack = { screen = Screen.Home },
             )

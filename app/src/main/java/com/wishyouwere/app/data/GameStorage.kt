@@ -27,6 +27,21 @@ class GameStorage(context: Context) {
         prefs.edit().putBoolean("sound_enabled", enabled).apply()
     }
 
+    fun getFavoriteCardIds(): Set<String> {
+        return prefs.getStringSet("favorite_card_ids", emptySet()) ?: emptySet()
+    }
+
+    fun toggleFavoriteCard(cardId: String): Set<String> {
+        val current = getFavoriteCardIds().toMutableSet()
+        if (current.contains(cardId)) {
+            current.remove(cardId)
+        } else {
+            current.add(cardId)
+        }
+        prefs.edit().putStringSet("favorite_card_ids", current).apply()
+        return current
+    }
+
     fun loadModeState(mode: PostcardMode): PersistedModeState {
         val raw = prefs.getString("mode_state_${mode.key}", null) ?: return PersistedModeState()
         return runCatching {
