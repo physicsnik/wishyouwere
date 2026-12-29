@@ -1,5 +1,7 @@
 package com.xx.wishyouwere.ui
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -23,11 +25,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CollectionsBookmark
+import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MarkEmailRead
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.material.icons.filled.Wifi
@@ -55,8 +59,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.xx.wishyouwere.data.DailyIssueProgress
 import com.xx.wishyouwere.data.PersistedModeState
@@ -590,14 +596,15 @@ private fun PracticeRegionSection(
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            Row(
                 modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                items(regions) { reg ->
+                regions.forEach { reg ->
                     val selected = selectedRegion == reg
                     Surface(
                         modifier = Modifier
+                            .weight(1f)
                             .clip(RoundedCornerShape(999.dp))
                             .clickable { onSelectRegion(reg) },
                         color = if (selected) StampTerracotta else ParchmentBg,
@@ -608,7 +615,10 @@ private fun PracticeRegionSection(
                             style = MaterialTheme.typography.labelSmall,
                             color = if (selected) CardPaper else InkDark,
                             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            textAlign = TextAlign.Center,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(vertical = 6.dp, horizontal = 2.dp),
                         )
                     }
                 }
@@ -735,6 +745,48 @@ private fun SocialMultiplayerHub(
                 Icon(Icons.Filled.CollectionsBookmark, contentDescription = null, tint = InkDark, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text("Postcard Album ($albumCount / $totalCardsInCatalog)", color = InkDark, style = MaterialTheme.typography.labelLarge)
+            }
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            val context = LocalContext.current
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        val rateUri = Uri.parse("https://play.google.com/store/apps/details?id=com.xx.wishyouwere")
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, rateUri)) }
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(44.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, CardBorder),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = CardPaper),
+                ) {
+                    Icon(Icons.Filled.Star, contentDescription = null, tint = AmberGold, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Rate App ⭐", color = InkDark, style = MaterialTheme.typography.labelMedium)
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        val emailUri = Uri.parse("mailto:physicsnik@gmail.com?subject=WishYouWere%20Feedback")
+                        runCatching { context.startActivity(Intent(Intent.ACTION_SENDTO, emailUri)) }
+                    },
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(44.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, CardBorder),
+                    colors = ButtonDefaults.outlinedButtonColors(containerColor = CardPaper),
+                ) {
+                    Icon(Icons.Filled.Email, contentDescription = null, tint = ForestGreen, modifier = Modifier.size(16.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text("Feedback ✉️", color = InkDark, style = MaterialTheme.typography.labelMedium)
+                }
             }
         }
     }

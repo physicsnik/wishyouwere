@@ -93,8 +93,9 @@ fun AlbumScreen(
     var showAchievements by remember { mutableStateOf(false) }
     var filterStarredOnly by remember { mutableStateOf(false) }
 
-    val displayedCards = remember(cards, filterStarredOnly, favorites) {
-        if (filterStarredOnly) cards.filter { favorites.contains(it.id) } else cards
+    val displayedCards = remember(cards, filterStarredOnly, favorites, records) {
+        val base = if (filterStarredOnly) cards.filter { favorites.contains(it.id) } else cards
+        base.sortedWith(compareByDescending { records.containsKey(it.id) })
     }
 
     Column(

@@ -21,6 +21,17 @@ val AmberGold = Color(0xFFC58A2B)
 val OceanSlate = Color(0xFF4F7A8A)
 val SoftErrorBg = Color(0xFFF4DFDA)
 
+enum class AppThemeStyle(val key: String, val label: String, val bgHex: Long) {
+    PARCHMENT("parchment", "📜 Parchment", 0xFFF6EFE2),
+    MIDNIGHT("midnight", "🌙 Midnight", 0xFF121721),
+    OCEAN("ocean", "🌊 Ocean", 0xFF0D2534),
+    TERRACOTTA("terracotta", "🏜️ Terracotta", 0xFF2D1C1B);
+
+    companion object {
+        fun fromKey(key: String?): AppThemeStyle = entries.firstOrNull { it.key == key } ?: PARCHMENT
+    }
+}
+
 private val VintageColorScheme = lightColorScheme(
     primary = StampTerracotta,
     onPrimary = Color(0xFFFFFBF4),
