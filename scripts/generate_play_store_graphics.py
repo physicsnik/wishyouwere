@@ -142,7 +142,7 @@ def generate_feature_graphic():
 
     # Feature badges pills
     badges = [
-        ("📮  300 Offline Vintage Posters", TERRACOTTA),
+        ("📮  350 Offline Vintage Posters", TERRACOTTA),
         ("🌍  Real-Time 4-Digit PIN Rooms", FOREST),
         ("🛂  Passport Journal & Badges", GOLD),
     ]
@@ -169,7 +169,7 @@ def generate_feature_graphic():
 
     # Bottom card label
     font_card = load_font(20)
-    draw.text((cx, cy + 95), "300 Postcards · 6 Continents", fill=DARK_INK, font=font_card, anchor="mm")
+    draw.text((cx, cy + 95), "350 Postcards · 6 Continents", fill=DARK_INK, font=font_card, anchor="mm")
 
     gfx_out = os.path.join(ASSETS_DIR, "feature_graphic_1024x500.png")
     img.save(gfx_out, format="PNG")

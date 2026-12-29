@@ -581,7 +581,7 @@ def main():
     parser.add_argument(
         "--show-number",
         action="store_true",
-        help="Draw NO. 001/300 in the bottom-right margin (off by default to avoid alphabetical hints).",
+        help="Draw NO. 001/350 in the bottom-right margin (off by default to avoid alphabetical hints).",
     )
     parser.add_argument(
         "--omit-country",
