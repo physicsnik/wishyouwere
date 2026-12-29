@@ -64,7 +64,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.xx.wishyouwere.data.DailyIssueProgress
+import com.xx.wishyouwere.data.GameStorage
 import com.xx.wishyouwere.data.PersistedModeState
 import com.xx.wishyouwere.data.PostcardMode
 import com.xx.wishyouwere.data.ScheduledIssue
@@ -236,15 +238,15 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Passport Quick Stats Banner
+            // Embossed Dark-Plum Passport Bar with Gold Crest
             Surface(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onOpenAlbum() },
-                shape = RoundedCornerShape(14.dp),
-                color = CardPaper,
-                border = BorderStroke(1.dp, CardBorder),
-                shadowElevation = 2.dp,
+                shape = RoundedCornerShape(16.dp),
+                color = Color(0xFF38283A),
+                border = BorderStroke(1.2.dp, AmberGold),
+                shadowElevation = 4.dp,
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
@@ -252,23 +254,48 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Passport", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = InkDark)
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Surface(
+                            shape = CircleShape,
+                            color = Color(0xFF231825),
+                            border = BorderStroke(1.dp, AmberGold.copy(alpha = 0.8f)),
+                            modifier = Modifier.size(34.dp),
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text("🧭", style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
                         Column {
+                            val totalPts = modeState.album.values.sumOf { it.bestScore }
+                            val rank = GameStorage(LocalContext.current).getPassportRank(totalPts)
                             Text(
-                                text = "Level: ${if (albumCount >= 50) "Global Ambassador" else if (albumCount >= 20) "Seasoned Traveler" else "Novice Explorer"}",
+                                text = "TRAVELER'S PASSPORT",
                                 style = MaterialTheme.typography.labelSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = InkDark,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = AmberGold,
+                                letterSpacing = 0.8.sp,
                             )
                             Text(
-                                text = "$albumCount destinations stamped in ${selectedMode.shortLabel}",
+                                text = "${rank.iconEmoji} ${rank.title} · $totalPts pts",
                                 style = MaterialTheme.typography.bodySmall,
-                                color = InkMuted,
+                                color = Color.White,
                             )
                         }
                     }
-                    Text("Album ➔", style = MaterialTheme.typography.labelSmall, color = accent, fontWeight = FontWeight.Bold)
+
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = Color(0xFF2A1C2C),
+                        border = BorderStroke(1.dp, AmberGold.copy(alpha = 0.6f)),
+                    ) {
+                        Text(
+                            text = "$albumCount Stamps ➔",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = AmberGold,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
+                        )
+                    }
                 }
             }
 

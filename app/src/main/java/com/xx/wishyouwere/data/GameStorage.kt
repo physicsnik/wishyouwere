@@ -5,6 +5,13 @@ import com.xx.wishyouwere.ui.theme.AppThemeStyle
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
 
+data class PassportRank(
+    val title: String,
+    val iconEmoji: String,
+    val minPoints: Int,
+    val maxPoints: Int,
+)
+
 class GameStorage(context: Context) {
     private val prefs = context.getSharedPreferences("wish_you_were_prefs_v2", Context.MODE_PRIVATE)
     private val json = Json { ignoreUnknownKeys = true }
@@ -55,6 +62,33 @@ class GameStorage(context: Context) {
 
     fun setAdsEnabled(enabled: Boolean) {
         prefs.edit().putBoolean("ads_enabled", enabled).apply()
+    }
+
+    fun getTravelerName(): String = prefs.getString("traveler_name", "Global Explorer") ?: "Global Explorer"
+
+    fun setTravelerName(name: String) {
+        prefs.edit().putString("traveler_name", name.trim().ifBlank { "Global Explorer" }).apply()
+    }
+
+    fun getPassportNumber(): String {
+        var num = prefs.getString("passport_number", null)
+        if (num == null) {
+            val randomDigits = (1000..9999).random()
+            num = "WYW-8492-$randomDigits"
+            prefs.edit().putString("passport_number", num).apply()
+        }
+        return num
+    }
+
+    fun getPassportRank(cumulativeScore: Int): PassportRank {
+        return when {
+            cumulativeScore >= 40000 -> PassportRank("Master Navigator", "🧭", 40000, 100000)
+            cumulativeScore >= 20000 -> PassportRank("Cartographer", "🗺️", 20000, 40000)
+            cumulativeScore >= 10000 -> PassportRank("Globetrotter", "✈️", 10000, 20000)
+            cumulativeScore >= 5000 -> PassportRank("Wayfinder", "📍", 5000, 10000)
+            cumulativeScore >= 2000 -> PassportRank("Wanderer", "🎒", 2000, 5000)
+            else -> PassportRank("Novice Explorer", "🌱", 0, 2000)
+        }
     }
 
     fun loadModeState(mode: PostcardMode): PersistedModeState {

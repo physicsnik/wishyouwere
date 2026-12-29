@@ -324,6 +324,19 @@ fun WishYouWereApp() {
                 favorites = favoriteCardIds,
                 onToggleFavorite = { id -> favoriteCardIds = storage.toggleFavoriteCard(id) },
                 onSelectMode = { switchMode(it) },
+                onPlayPractice = { region ->
+                    val allCards = repo.allCards(selectedMode)
+                    val filtered = if (region.isNullOrBlank()) allCards else allCards.filter { it.continent.equals(region, ignoreCase = true) }
+                    val practiceDeck = if (filtered.isNotEmpty()) filtered.shuffled().take(5) else repo.randomPracticeDeck(selectedMode, count = 5)
+                    screen = Screen.Play(
+                        deck = practiceDeck,
+                        startIndex = 0,
+                        initialResults = emptyList(),
+                        isDaily = false,
+                        issueNumber = null,
+                        dateIso = todayIso,
+                    )
+                },
                 onBack = { screen = Screen.Home },
             )
 
