@@ -5,7 +5,6 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -157,24 +156,6 @@ fun WorldMapCanvas(
                                 val nextRaw = latestOffset + pan - rel * (ratio - 1f)
                                 scale = newScale
                                 offset = clampOffset(nextRaw, newScale, size)
-                            }
-                        }
-                        .pointerInput(Unit) {
-                            detectDragGestures { change, _ ->
-                                val cb = latestOnDropPin ?: return@detectDragGestures
-                                val size = latestSize
-                                if (size.width == 0 || size.height == 0) return@detectDragGestures
-                                val (baseW, baseH) = computeBaseSize(size)
-                                val drawW = baseW * latestScale
-                                val drawH = baseH * latestScale
-                                val left = (size.width - drawW) / 2f + latestOffset.x
-                                val top = (size.height - drawH) / 2f + latestOffset.y
-                                val pos = change.position
-                                val nx = (pos.x - left) / drawW
-                                val ny = (pos.y - top) / drawH
-                                if (nx in 0f..1f && ny in 0f..1f) {
-                                    cb(GeoMath.normalizedToLatLon(nx, ny))
-                                }
                             }
                         }
                         .pointerInput(Unit) {

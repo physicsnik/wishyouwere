@@ -359,6 +359,8 @@ fun AlbumScreen(
             record = records[openCard.id],
             useMiles = useMiles,
             wikiRepo = wikiRepo,
+            isFavorite = favorites.contains(openCard.id),
+            onToggleFavorite = { onToggleFavorite(openCard.id) },
             onDismiss = { inspectedCard = null },
         )
     }
