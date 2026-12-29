@@ -97,6 +97,19 @@ object Scoring {
             putExtra(android.content.Intent.EXTRA_TEXT, shareText)
             type = "text/plain"
         }
-        return android.content.Intent.createChooser(sendIntent, "Share Postcard via")
+        return android.content.Intent.createChooser(sendIntent, "Share Postcard via WhatsApp, WeChat, Messages...")
+    }
+
+    fun shareToSocialApps(
+        context: android.content.Context,
+        shareText: String,
+        title: String = "Share via WhatsApp, WeChat, Messages...",
+    ) {
+        val sendIntent = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+            putExtra(android.content.Intent.EXTRA_TEXT, shareText)
+            type = "text/plain"
+        }
+        val chooser = android.content.Intent.createChooser(sendIntent, title)
+        runCatching { context.startActivity(chooser) }
     }
 }

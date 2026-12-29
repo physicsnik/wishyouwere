@@ -20,6 +20,14 @@ import com.wishyouwere.app.data.WikimediaPhotoRepository
 import com.wishyouwere.app.ui.theme.ParchmentBg
 import java.time.LocalDate
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableIntStateOf
+import com.wishyouwere.app.data.OnlineRoom
+import com.wishyouwere.app.data.OnlineRoomRepository
+import com.wishyouwere.app.data.RoomStatus
+import kotlinx.coroutines.delay
+
 private sealed class Screen {
     data object Home : Screen()
     data class Play(
@@ -29,6 +37,9 @@ private sealed class Screen {
         val isDaily: Boolean,
         val issueNumber: Int?,
         val dateIso: String,
+        val title: String? = null,
+        val isSpeedRun: Boolean = false,
+        val passAndPlayState: PassAndPlayState? = null,
     ) : Screen()
     data class Summary(
         val deck: List<PostcardEntry>,
@@ -36,7 +47,27 @@ private sealed class Screen {
         val issueNumber: Int?,
     ) : Screen()
     data object Album : Screen()
+    data object PassAndPlaySetup : Screen()
+    data class PassAndPlayHandoff(
+        val players: List<String>,
+        val playerIndex: Int,
+        val scores: List<PlayerScore>,
+        val deck: List<PostcardEntry>,
+    ) : Screen()
+    data class PassAndPlaySummary(
+        val scores: List<PlayerScore>,
+    ) : Screen()
+    data object OnlineCreate : Screen()
+    data object OnlineJoin : Screen()
+    data class OnlineLobby(val roomCode: String, val playerId: String) : Screen()
+    data class OnlineSummary(val roomCode: String) : Screen()
 }
+
+data class PassAndPlayState(
+    val players: List<String>,
+    val playerIndex: Int,
+    val scores: List<PlayerScore>,
+)
 
 @Composable
 fun WishYouWereApp() {
@@ -44,6 +75,7 @@ fun WishYouWereApp() {
     val repo = remember { PostcardRepository(context) }
     val wikiRepo = remember { WikimediaPhotoRepository(context) }
     val storage = remember { GameStorage(context) }
+    val onlineRoomRepo = remember { OnlineRoomRepository(repo) }
 
     val today = remember { LocalDate.now() }
     val todayIso = remember { today.toString() }
@@ -62,6 +94,18 @@ fun WishYouWereApp() {
         selectedMode = next
         storage.setSelectedMode(next)
         modeState = storage.loadModeState(next)
+    }
+
+    var speedRunTimeLeft by remember { mutableIntStateOf(60) }
+    LaunchedEffect(screen) {
+        val cur = screen
+        if (cur is Screen.Play && cur.isSpeedRun) {
+            speedRunTimeLeft = 60
+            while (speedRunTimeLeft > 0) {
+                delay(1000L)
+                speedRunTimeLeft--
+            }
+        }
     }
 
     Box(
@@ -118,49 +162,104 @@ fun WishYouWereApp() {
                         dateIso = todayIso,
                     )
                 },
+                onPlayChallenge = { code ->
+                    val deck = repo.deckFromSeed(selectedMode, code, count = 5)
+                    screen = Screen.Play(
+                        deck = deck,
+                        startIndex = 0,
+                        initialResults = emptyList(),
+                        isDaily = false,
+                        issueNumber = null,
+                        dateIso = todayIso,
+                        title = "Challenge $code",
+                    )
+                },
+                onPlayPassAndPlay = {
+                    screen = Screen.PassAndPlaySetup
+                },
+                onPlaySpeedRun = {
+                    val deck = repo.randomPracticeDeck(selectedMode, count = 10)
+                    screen = Screen.Play(
+                        deck = deck,
+                        startIndex = 0,
+                        initialResults = emptyList(),
+                        isDaily = false,
+                        issueNumber = null,
+                        dateIso = todayIso,
+                        title = "Speed Run ⚡",
+                        isSpeedRun = true,
+                    )
+                },
+                onPlayOnlineRoom = {
+                    screen = Screen.OnlineCreate
+                },
                 onOpenAlbum = { screen = Screen.Album },
             )
 
-            is Screen.Play -> PlayScreen(
-                deck = s.deck,
-                startIndex = s.startIndex,
-                initialResults = s.initialResults,
-                mode = selectedMode,
-                isDaily = s.isDaily,
-                issueNumber = s.issueNumber,
-                useMiles = useMiles,
-                wikiRepo = wikiRepo,
-                onBack = { screen = Screen.Home },
-                onSwitchToCartoon = {
-                    switchMode(PostcardMode.CARTOON)
-                    // Rebuild deck in cartoon mode preserving exact same card IDs & order
-                    val cartoonById = repo.allCards(PostcardMode.CARTOON).associateBy { it.id }
-                    val remappedDeck = s.deck.mapNotNull { cartoonById[it.id] }
-                    screen = s.copy(deck = if (remappedDeck.isNotEmpty()) remappedDeck else repo.allCards(PostcardMode.CARTOON).take(5))
-                },
-                onCardStamped = { result, allDone ->
-                    modeState = if (s.isDaily && s.issueNumber != null) {
-                        val existing = modeState.dailyHistory[s.dateIso]?.results ?: s.initialResults
-                        val updated = existing.filterNot { it.cardId == result.cardId } + result
-                        storage.saveDailyProgress(
-                            mode = selectedMode,
-                            dateIso = s.dateIso,
-                            issueNumber = s.issueNumber,
-                            results = updated,
-                            completed = allDone,
-                        )
-                    } else {
-                        storage.recordPracticeStamp(selectedMode, result, s.dateIso)
-                    }
-                },
-                onFinishDeck = { finalResults ->
-                    screen = Screen.Summary(
-                        deck = s.deck,
-                        results = finalResults,
-                        issueNumber = s.issueNumber,
-                    )
-                },
-            )
+            is Screen.Play -> {
+                val pState = s.passAndPlayState
+                PlayScreen(
+                    deck = s.deck,
+                    startIndex = s.startIndex,
+                    initialResults = s.initialResults,
+                    mode = selectedMode,
+                    isDaily = s.isDaily,
+                    issueNumber = s.issueNumber,
+                    useMiles = useMiles,
+                    wikiRepo = wikiRepo,
+                    headerTitle = if (pState != null) "${pState.players[pState.playerIndex]}'s Turn" else s.title,
+                    speedRunSeconds = if (s.isSpeedRun) speedRunTimeLeft else null,
+                    onBack = { screen = Screen.Home },
+                    onSwitchToCartoon = {
+                        switchMode(PostcardMode.CARTOON)
+                        val cartoonById = repo.allCards(PostcardMode.CARTOON).associateBy { it.id }
+                        val remappedDeck = s.deck.mapNotNull { cartoonById[it.id] }
+                        screen = s.copy(deck = if (remappedDeck.isNotEmpty()) remappedDeck else repo.allCards(PostcardMode.CARTOON).take(5))
+                    },
+                    onCardStamped = { result, allDone ->
+                        modeState = if (s.isDaily && s.issueNumber != null) {
+                            val existing = modeState.dailyHistory[s.dateIso]?.results ?: s.initialResults
+                            val updated = existing.filterNot { it.cardId == result.cardId } + result
+                            storage.saveDailyProgress(
+                                mode = selectedMode,
+                                dateIso = s.dateIso,
+                                issueNumber = s.issueNumber,
+                                results = updated,
+                                completed = allDone,
+                            )
+                        } else {
+                            storage.recordPracticeStamp(selectedMode, result, s.dateIso)
+                        }
+                    },
+                    onFinishDeck = { finalResults ->
+                        if (pState != null) {
+                            val playerScore = PlayerScore(
+                                playerName = pState.players[pState.playerIndex],
+                                totalScore = finalResults.sumOf { it.score },
+                                results = finalResults,
+                            )
+                            val updatedScores = pState.scores + playerScore
+                            val nextIndex = pState.playerIndex + 1
+                            if (nextIndex < pState.players.size) {
+                                screen = Screen.PassAndPlayHandoff(
+                                    players = pState.players,
+                                    playerIndex = nextIndex,
+                                    scores = updatedScores,
+                                    deck = s.deck,
+                                )
+                            } else {
+                                screen = Screen.PassAndPlaySummary(scores = updatedScores)
+                            }
+                        } else {
+                            screen = Screen.Summary(
+                                deck = s.deck,
+                                results = finalResults,
+                                issueNumber = s.issueNumber,
+                            )
+                        }
+                    },
+                )
+            }
 
             is Screen.Summary -> DailySummaryScreen(
                 issueNumber = s.issueNumber,
@@ -181,6 +280,108 @@ fun WishYouWereApp() {
                 onSelectMode = { switchMode(it) },
                 onBack = { screen = Screen.Home },
             )
+
+            is Screen.PassAndPlaySetup -> PassAndPlaySetupScreen(
+                onStartGame = { players ->
+                    val sharedDeck = repo.randomPracticeDeck(selectedMode, count = 5)
+                    screen = Screen.PassAndPlayHandoff(
+                        players = players,
+                        playerIndex = 0,
+                        scores = emptyList(),
+                        deck = sharedDeck,
+                    )
+                },
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.PassAndPlayHandoff -> PassAndPlayHandoffScreen(
+                playerName = s.players[s.playerIndex],
+                playerIndex = s.playerIndex,
+                totalPlayers = s.players.size,
+                onReady = {
+                    screen = Screen.Play(
+                        deck = s.deck,
+                        startIndex = 0,
+                        initialResults = emptyList(),
+                        isDaily = false,
+                        issueNumber = null,
+                        dateIso = todayIso,
+                        passAndPlayState = PassAndPlayState(
+                            players = s.players,
+                            playerIndex = s.playerIndex,
+                            scores = s.scores,
+                        ),
+                    )
+                },
+            )
+
+            is Screen.PassAndPlaySummary -> PassAndPlaySummaryScreen(
+                scores = s.scores,
+                useMiles = useMiles,
+                onPlayAgain = { screen = Screen.PassAndPlaySetup },
+                onHome = { screen = Screen.Home },
+            )
+
+            is Screen.OnlineCreate -> CreateRoomScreen(
+                selectedMode = selectedMode,
+                onSelectMode = { switchMode(it) },
+                onCreateRoom = { hostName ->
+                    val (room, hostId) = onlineRoomRepo.createRoom(hostName, selectedMode)
+                    screen = Screen.OnlineLobby(room.roomCode, hostId)
+                },
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.OnlineJoin -> JoinRoomScreen(
+                onJoinRoom = { pin, name ->
+                    val res = onlineRoomRepo.joinRoom(pin, name)
+                    if (res != null) {
+                        screen = Screen.OnlineLobby(res.first.roomCode, res.second)
+                    }
+                },
+                onBack = { screen = Screen.Home },
+            )
+
+            is Screen.OnlineLobby -> {
+                val flow = remember(s.roomCode) { onlineRoomRepo.getRoomFlow(s.roomCode) }
+                val roomState = flow?.collectAsState()?.value as? OnlineRoom
+                if (roomState != null) {
+                    if (roomState.status == RoomStatus.PLAYING) {
+                        val deck = remember(roomState.seedCode) { repo.deckFromSeed(selectedMode, roomState.seedCode, count = 5) }
+                        screen = Screen.Play(
+                            deck = deck,
+                            startIndex = 0,
+                            initialResults = emptyList(),
+                            isDaily = false,
+                            issueNumber = null,
+                            dateIso = todayIso,
+                            title = "Online Room ${roomState.roomCode}",
+                        )
+                    } else {
+                        RoomLobbyScreen(
+                            room = roomState,
+                            myPlayerId = s.playerId,
+                            onToggleReady = { onlineRoomRepo.toggleReady(s.roomCode, s.playerId) },
+                            onStartGame = {
+                                onlineRoomRepo.startGame(s.roomCode)
+                            },
+                            onBack = { screen = Screen.Home },
+                        )
+                    }
+                }
+            }
+
+            is Screen.OnlineSummary -> {
+                val flow = remember(s.roomCode) { onlineRoomRepo.getRoomFlow(s.roomCode) }
+                val roomState = flow?.collectAsState()?.value as? OnlineRoom
+                if (roomState != null) {
+                    OnlineRoomSummaryScreen(
+                        room = roomState,
+                        useMiles = useMiles,
+                        onDone = { screen = Screen.Home },
+                    )
+                }
+            }
         }
     }
 }

@@ -21,17 +21,24 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CollectionsBookmark
 import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Group
 import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.material.icons.filled.MarkEmailRead
 import androidx.compose.material.icons.filled.Public
+import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.VpnKey
+import androidx.compose.material.icons.filled.Wifi
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -72,6 +79,10 @@ fun HomeScreen(
     onPlayDaily: () -> Unit,
     onViewDailySummary: () -> Unit,
     onPlayPractice: (String?) -> Unit,
+    onPlayChallenge: (String) -> Unit,
+    onPlayPassAndPlay: () -> Unit,
+    onPlaySpeedRun: () -> Unit,
+    onPlayOnlineRoom: () -> Unit,
     onOpenAlbum: () -> Unit,
 ) {
     val accent = if (selectedMode == PostcardMode.CARTOON) StampTerracotta else ForestGreen
@@ -80,6 +91,8 @@ fun HomeScreen(
     val albumCount = modeState.album.size
     val regions = listOf("All", "Europe", "Asia", "Americas", "Africa", "Oceania")
     var selectedRegion by remember { mutableStateOf("All") }
+    var showChallengeDialog by remember { mutableStateOf(false) }
+    var challengeInput by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
@@ -376,6 +389,113 @@ fun HomeScreen(
                     maxLines = 1,
                 )
             }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(
+                onClick = onPlayPassAndPlay,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, CardBorder),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = CardPaper),
+            ) {
+                Icon(Icons.Filled.Group, contentDescription = null, tint = InkDark, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Pass & Play", color = InkDark, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            }
+
+            OutlinedButton(
+                onClick = { showChallengeDialog = true },
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, CardBorder),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = CardPaper),
+            ) {
+                Icon(Icons.Filled.VpnKey, contentDescription = null, tint = InkDark, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Code", color = InkDark, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            }
+
+            OutlinedButton(
+                onClick = onPlayOnlineRoom,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, ForestGreen),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = CardPaper),
+            ) {
+                Icon(Icons.Filled.Wifi, contentDescription = null, tint = ForestGreen, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Online", color = ForestGreen, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            }
+
+            OutlinedButton(
+                onClick = onPlaySpeedRun,
+                modifier = Modifier
+                    .weight(1f)
+                    .height(48.dp),
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, CardBorder),
+                colors = ButtonDefaults.outlinedButtonColors(containerColor = CardPaper),
+            ) {
+                Icon(Icons.Filled.Timer, contentDescription = null, tint = StampTerracotta, modifier = Modifier.size(16.dp))
+                Spacer(modifier = Modifier.width(4.dp))
+                Text("Speed Run", color = StampTerracotta, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+            }
+        }
+
+        if (showChallengeDialog) {
+            AlertDialog(
+                onDismissRequest = { showChallengeDialog = false },
+                title = { Text("Enter Challenge Code", style = MaterialTheme.typography.headlineSmall, color = InkDark) },
+                text = {
+                    Column {
+                        Text(
+                            text = "Enter a 6-character challenge seed from a friend to play their exact 5-card deck:",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = InkMuted,
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+                        OutlinedTextField(
+                            value = challengeInput,
+                            onValueChange = { challengeInput = it.uppercase().take(12) },
+                            singleLine = true,
+                            placeholder = { Text("e.g. WW-8492") },
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                },
+                confirmButton = {
+                    Button(
+                        onClick = {
+                            if (challengeInput.isNotBlank()) {
+                                val code = challengeInput.trim()
+                                showChallengeDialog = false
+                                challengeInput = ""
+                                onPlayChallenge(code)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = ForestGreen),
+                    ) {
+                        Text("Play Deck")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showChallengeDialog = false }) {
+                        Text("Cancel", color = InkMuted)
+                    }
+                },
+            )
         }
 
         Spacer(modifier = Modifier.height(22.dp))

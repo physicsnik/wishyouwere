@@ -94,6 +94,8 @@ fun PlayScreen(
     issueNumber: Int?,
     useMiles: Boolean,
     wikiRepo: WikimediaPhotoRepository,
+    headerTitle: String? = null,
+    speedRunSeconds: Int? = null,
     onBack: () -> Unit,
     onSwitchToCartoon: () -> Unit,
     onCardStamped: (CardGuessResult, Boolean) -> Unit,
@@ -154,7 +156,7 @@ fun PlayScreen(
                     }
                     Column {
                         Text(
-                            text = if (isDaily && issueNumber != null) "Issue #$issueNumber" else "Practice",
+                            text = headerTitle ?: (if (isDaily && issueNumber != null) "Issue #$issueNumber" else "Practice"),
                             style = MaterialTheme.typography.titleMedium,
                             color = InkDark,
                         )
@@ -166,17 +168,33 @@ fun PlayScreen(
                     }
                 }
 
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = CardPaper,
-                    border = BorderStroke(1.dp, CardBorder),
-                ) {
-                    Text(
-                        text = "$runningScore pts",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = accent,
-                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                    )
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    if (speedRunSeconds != null) {
+                        Surface(
+                            shape = RoundedCornerShape(999.dp),
+                            color = StampTerracotta,
+                        ) {
+                            Text(
+                                text = "⏱️ ${speedRunSeconds}s",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = Color.White,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                            )
+                        }
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = CardPaper,
+                        border = BorderStroke(1.dp, CardBorder),
+                    ) {
+                        Text(
+                            text = "$runningScore pts",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = accent,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                        )
+                    }
                 }
             }
 

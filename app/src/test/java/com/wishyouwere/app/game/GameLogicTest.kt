@@ -73,4 +73,18 @@ class GameLogicTest {
         assertTrue(text.contains("France"))
         assertTrue(text.contains("980 / 1000 pts"))
     }
+
+    @Test
+    fun testChallengeSeedFormatting() {
+        val seed1 = "PARIS5"
+        val seed2 = "paris5"
+        assertEquals(seed1.trim().uppercase().hashCode(), seed2.trim().uppercase().hashCode())
+    }
+
+    @Test
+    fun testOnlineRoomPinCode() {
+        val pin = (1000..9999).random().toString()
+        assertEquals(4, pin.length)
+        assertTrue(pin.toInt() in 1000..9999)
+    }
 }

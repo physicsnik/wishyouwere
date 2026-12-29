@@ -62,4 +62,17 @@ class PostcardRepository(private val context: Context) {
     fun randomPracticeDeck(mode: PostcardMode, count: Int = 5): List<PostcardEntry> {
         return allCards(mode).shuffled().take(count)
     }
+
+    fun deckFromSeed(mode: PostcardMode, seedStr: String, count: Int = 5): List<PostcardEntry> {
+        val cards = allCards(mode).sortedBy { it.id }
+        if (cards.isEmpty()) return emptyList()
+        val seedNum = seedStr.trim().uppercase().hashCode().toLong()
+        val rng = java.util.Random(seedNum)
+        return cards.shuffled(rng).take(count)
+    }
+
+    fun generateSeedCode(): String {
+        val chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        return (1..6).map { chars.random() }.joinToString("")
+    }
 }

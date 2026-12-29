@@ -182,12 +182,11 @@ fun DailySummaryScreen(
                     results = results,
                     useMiles = useMiles,
                 )
-                val sendIntent = Intent().apply {
-                    action = Intent.ACTION_SEND
-                    putExtra(Intent.EXTRA_TEXT, text)
-                    type = "text/plain"
-                }
-                context.startActivity(Intent.createChooser(sendIntent, "Share WishYouWere Result"))
+                Scoring.shareToSocialApps(
+                    context = context,
+                    shareText = text,
+                    title = "Share Result via WhatsApp, WeChat, Messages...",
+                )
             },
             modifier = Modifier
                 .fillMaxWidth()
