@@ -21,6 +21,12 @@ class GameStorage(context: Context) {
         prefs.edit().putBoolean("use_miles", useMiles).apply()
     }
 
+    fun getSoundEnabled(): Boolean = prefs.getBoolean("sound_enabled", true)
+
+    fun setSoundEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean("sound_enabled", enabled).apply()
+    }
+
     fun loadModeState(mode: PostcardMode): PersistedModeState {
         val raw = prefs.getString("mode_state_${mode.key}", null) ?: return PersistedModeState()
         return runCatching {

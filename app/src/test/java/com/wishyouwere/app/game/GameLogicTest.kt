@@ -87,4 +87,12 @@ class GameLogicTest {
         assertEquals(4, pin.length)
         assertTrue(pin.toInt() in 1000..9999)
     }
+
+    @Test
+    fun testAudioEffectsToggle() {
+        AudioEffects.isSoundEnabled = false
+        assertFalse(AudioEffects.isSoundEnabled)
+        AudioEffects.isSoundEnabled = true
+        assertTrue(AudioEffects.isSoundEnabled)
+    }
 }

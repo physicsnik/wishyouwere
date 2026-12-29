@@ -82,8 +82,13 @@ fun WishYouWereApp() {
 
     var selectedMode by remember { mutableStateOf(storage.getSelectedMode()) }
     var useMiles by remember { mutableStateOf(storage.getUseMiles()) }
+    var soundEnabled by remember { mutableStateOf(storage.getSoundEnabled()) }
     var modeState by remember(selectedMode) { mutableStateOf(storage.loadModeState(selectedMode)) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
+
+    LaunchedEffect(soundEnabled) {
+        com.wishyouwere.app.game.AudioEffects.isSoundEnabled = soundEnabled
+    }
 
     val dailyPair = remember(selectedMode, today) { repo.dailyIssue(selectedMode, today) }
     val dailyIssue = dailyPair.first
@@ -122,10 +127,15 @@ fun WishYouWereApp() {
                 modeState = modeState,
                 dailyProgress = dailyProgress,
                 useMiles = useMiles,
+                soundEnabled = soundEnabled,
                 onSelectMode = { switchMode(it) },
                 onToggleUnits = {
                     useMiles = !useMiles
                     storage.setUseMiles(useMiles)
+                },
+                onToggleSound = {
+                    soundEnabled = !soundEnabled
+                    storage.setSoundEnabled(soundEnabled)
                 },
                 onPlayDaily = {
                     val existing = dailyProgress?.results ?: emptyList()

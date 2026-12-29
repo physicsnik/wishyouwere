@@ -5,6 +5,7 @@ import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -40,6 +41,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
@@ -159,6 +161,24 @@ fun WorldMapCanvas(
                             }
                         }
                         .pointerInput(Unit) {
+                            detectDragGestures { change, _ ->
+                                val cb = latestOnDropPin ?: return@detectDragGestures
+                                val size = latestSize
+                                if (size.width == 0 || size.height == 0) return@detectDragGestures
+                                val (baseW, baseH) = computeBaseSize(size)
+                                val drawW = baseW * latestScale
+                                val drawH = baseH * latestScale
+                                val left = (size.width - drawW) / 2f + latestOffset.x
+                                val top = (size.height - drawH) / 2f + latestOffset.y
+                                val pos = change.position
+                                val nx = (pos.x - left) / drawW
+                                val ny = (pos.y - top) / drawH
+                                if (nx in 0f..1f && ny in 0f..1f) {
+                                    cb(GeoMath.normalizedToLatLon(nx, ny))
+                                }
+                            }
+                        }
+                        .pointerInput(Unit) {
                             detectTapGestures { tap ->
                                 val cb = latestOnDropPin ?: return@detectTapGestures
                                 val size = latestSize
@@ -241,6 +261,60 @@ fun WorldMapCanvas(
             }
             if (guessPin != null && extraArcs.isEmpty()) {
                 drawMapPin(toScreen(guessPin), StampTerracotta, radius = 11f)
+
+                // Render 2.8x Precision Magnifying Loupe on Canvas
+                val pinScreen = toScreen(guessPin)
+                val loupeR = 100f
+                val loupeCenter = Offset(
+                    x = pinScreen.x.coerceIn(loupeR + 20f, cw - loupeR - 20f),
+                    y = (pinScreen.y - 120f).coerceIn(loupeR + 20f, ch - loupeR - 20f),
+                )
+
+                // Tether line from loupe lens to pin
+                drawLine(
+                    color = StampTerracotta.copy(alpha = 0.8f),
+                    start = loupeCenter,
+                    end = pinScreen,
+                    strokeWidth = 3f,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f), 0f),
+                )
+
+                // Outer lens frame with drop shadow
+                drawCircle(color = Color(0x44000000), radius = loupeR + 5f, center = Offset(loupeCenter.x, loupeCenter.y + 3f))
+                drawCircle(color = Color(0xFFFBF6EC), radius = loupeR + 3f, center = loupeCenter)
+                drawCircle(color = StampTerracotta, radius = loupeR, center = loupeCenter, style = Stroke(width = 4.5f))
+
+                // Clipped 2.8x Magnified Lens Content
+                clipPath(Path().apply { addOval(androidx.compose.ui.geometry.Rect(loupeCenter, loupeR)) }) {
+                    drawRect(
+                        color = Color(0xFFB3CDD5),
+                        topLeft = Offset(loupeCenter.x - loupeR, loupeCenter.y - loupeR),
+                        size = androidx.compose.ui.geometry.Size(loupeR * 2, loupeR * 2),
+                    )
+
+                    if (imgBmp != null) {
+                        val magScale = 2.8f
+                        val magW = drawW * magScale
+                        val magH = drawH * magScale
+                        val (nx, ny) = GeoMath.latLonToNormalized(guessPin.lat, guessPin.lon)
+                        val magLeft = loupeCenter.x - nx * magW
+                        val magTop = loupeCenter.y - ny * magH
+                        drawImage(
+                            image = imgBmp,
+                            dstOffset = IntOffset(magLeft.roundToInt(), magTop.roundToInt()),
+                            dstSize = IntSize(magW.roundToInt().coerceAtLeast(1), magH.roundToInt().coerceAtLeast(1)),
+                        )
+                    }
+
+                    // Target Crosshairs intersecting at exact center
+                    drawLine(color = Color(0xDDCC3333), start = Offset(loupeCenter.x - loupeR, loupeCenter.y), end = Offset(loupeCenter.x + loupeR, loupeCenter.y), strokeWidth = 2.5f)
+                    drawLine(color = Color(0xDDCC3333), start = Offset(loupeCenter.x, loupeCenter.y - loupeR), end = Offset(loupeCenter.x, loupeCenter.y + loupeR), strokeWidth = 2.5f)
+                    drawCircle(color = Color(0xFFCC3333), radius = 4f, center = loupeCenter)
+                    drawCircle(color = Color.White, radius = 2f, center = loupeCenter)
+                }
+
+                // Inner lens glass ring reflection
+                drawCircle(color = Color(0x55FFFFFF), radius = loupeR - 2f, center = loupeCenter, style = Stroke(width = 2f))
             }
         }
 

@@ -5,8 +5,10 @@ import android.media.ToneGenerator
 
 object AudioEffects {
     private var toneGen: ToneGenerator? = null
+    var isSoundEnabled: Boolean = true
 
     private fun getToneGen(): ToneGenerator? {
+        if (!isSoundEnabled) return null
         if (toneGen == null) {
             runCatching {
                 toneGen = ToneGenerator(AudioManager.STREAM_MUSIC, 60)
@@ -16,18 +18,22 @@ object AudioEffects {
     }
 
     fun playPinDropSfx() {
+        if (!isSoundEnabled) return
         getToneGen()?.startTone(ToneGenerator.TONE_PROP_BEEP, 30)
     }
 
     fun playCardFlipSfx() {
+        if (!isSoundEnabled) return
         getToneGen()?.startTone(ToneGenerator.TONE_PROP_PROMPT, 40)
     }
 
     fun playPostmarkStampSfx() {
+        if (!isSoundEnabled) return
         getToneGen()?.startTone(ToneGenerator.TONE_CDMA_ALERT_CALL_GUARD, 60)
     }
 
     fun playAchievementSfx() {
+        if (!isSoundEnabled) return
         getToneGen()?.startTone(ToneGenerator.TONE_PROP_ACK, 80)
     }
 }
