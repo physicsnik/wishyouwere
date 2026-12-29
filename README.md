@@ -2,16 +2,16 @@
 
 A daily postcard geography game built in Kotlin & Jetpack Compose featuring **two playable modes** over a Natural Earth vintage world atlas:
 
-1. **Cartoon Postcards (100% offline)** — 250 bundled vintage travel-poster illustrations (all AI-illustrated hero cards spanning 6 continents) in `assets/cards/*.webp` and `assets/thumbs/*.webp`.
+1. **Cartoon Postcards (100% offline)** — 300 bundled vintage travel-poster illustrations (all AI-illustrated hero cards spanning 6 continents) in `assets/cards/*.webp` and `assets/thumbs/*.webp`.
 2. **Real Photos (Wikimedia Commons)** — Queries the official Wikimedia Commons MediaWiki API (`https://commons.wikimedia.org/w/api.php`) on-device for Creative Commons / Public Domain landmark photography, filters out maps/diagrams/signs, caches downloaded photos locally for offline replay & Album viewing, lets you cycle alternate photos, and displays full photographer + license attribution with a link back to the Commons file page.
 
 ## Included Assets
 - `app/src/main/assets/world_map.webp` — Natural Earth equirectangular atlas (`4320 × 1740`, bounds `lon -180..180`, `lat -60..85`).
-- `app/src/main/assets/cards/` — 250 illustrated WebP postcards (`800 × 1000`).
-- `app/src/main/assets/thumbs/` — 250 album thumbnails (`280 × 350`).
-- `app/src/main/assets/postcards.json` — Cartoon catalog.
+- `app/src/main/assets/cards/` — 300 illustrated WebP postcards (`800 × 1000`).
+- `app/src/main/assets/thumbs/` — 300 album thumbnails (`280 × 350`).
+- `app/src/main/assets/postcards.json` — Cartoon catalog (300 cards).
 - `app/src/main/assets/postcards_wikimedia.json` — Real-photo destination catalog & Wikimedia Commons query specs.
-- `app/src/main/assets/daily_schedule.json` — 50 unique daily issues (`2026-12-25` to `2027-02-12`, 5 cards/issue, covering all 250 postcards with zero repeats; deterministic fallback rotation for later dates).
+- `app/src/main/assets/daily_schedule.json` — 60 unique daily issues (`2026-12-25` to `2027-02-22`, 5 cards/issue, covering all 300 postcards with zero repeats; deterministic fallback rotation for later dates).
 
 ## Opening in Android Studio
 1. Unzip `WishYouWere-Android.zip` and open the `WishYouWere/` folder in **Android Studio** (Ladybug or newer recommended).
