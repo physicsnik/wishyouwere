@@ -39,6 +39,8 @@ import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -98,6 +100,8 @@ fun PlayScreen(
     wikiRepo: WikimediaPhotoRepository,
     headerTitle: String? = null,
     speedRunSeconds: Int? = null,
+    favorites: Set<String> = emptySet(),
+    onToggleFavorite: (String) -> Unit = {},
     onBack: () -> Unit,
     onSwitchToCartoon: () -> Unit,
     onCardStamped: (CardGuessResult, Boolean) -> Unit,
@@ -280,26 +284,38 @@ fun PlayScreen(
                                         )
                                     }
 
-                                    Surface(
-                                        shape = RoundedCornerShape(8.dp),
-                                        color = Color.Transparent,
-                                        border = BorderStroke(1.5.dp, StampTerracotta),
-                                    ) {
-                                        Column(
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                    Row(verticalAlignment = Alignment.CenterVertically) {
+                                        val isFav = favorites.contains(card.id)
+                                        IconButton(onClick = { onToggleFavorite(card.id) }) {
+                                            Icon(
+                                                imageVector = if (isFav) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                                                contentDescription = "Star postcard",
+                                                tint = if (isFav) AmberGold else InkMuted,
+                                                modifier = Modifier.size(22.dp),
+                                            )
+                                        }
+
+                                        Surface(
+                                            shape = RoundedCornerShape(8.dp),
+                                            color = Color.Transparent,
+                                            border = BorderStroke(1.5.dp, StampTerracotta),
                                         ) {
-                                            Text(
-                                                text = card.iso2,
-                                                style = MaterialTheme.typography.titleMedium,
-                                                fontWeight = FontWeight.ExtraBold,
-                                                color = StampTerracotta,
-                                            )
-                                            Text(
-                                                text = "${res.score}",
-                                                style = MaterialTheme.typography.labelSmall,
-                                                color = InkDark,
-                                            )
+                                            Column(
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                                horizontalAlignment = Alignment.CenterHorizontally,
+                                            ) {
+                                                Text(
+                                                    text = card.iso2,
+                                                    style = MaterialTheme.typography.titleMedium,
+                                                    fontWeight = FontWeight.ExtraBold,
+                                                    color = StampTerracotta,
+                                                )
+                                                Text(
+                                                    text = "${res.score}",
+                                                    style = MaterialTheme.typography.labelSmall,
+                                                    color = InkDark,
+                                                )
+                                            }
                                         }
                                     }
                                 }

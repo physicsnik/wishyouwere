@@ -38,8 +38,10 @@ class GameStorage(context: Context) {
         } else {
             current.add(cardId)
         }
-        prefs.edit().putStringSet("favorite_card_ids", current).apply()
-        return current
+        val newSet = HashSet(current)
+        prefs.edit().remove("favorite_card_ids").commit()
+        prefs.edit().putStringSet("favorite_card_ids", newSet).apply()
+        return newSet
     }
 
     fun isFirstRunDone(): Boolean = prefs.getBoolean("first_run_done", false)

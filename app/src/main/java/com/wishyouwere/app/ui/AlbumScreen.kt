@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -271,6 +272,24 @@ fun AlbumScreen(
                                     wikiRepo = wikiRepo,
                                     modifier = Modifier.fillMaxSize(),
                                 )
+
+                                val isFav = favorites.contains(card.id)
+                                Box(
+                                    modifier = Modifier
+                                        .align(Alignment.TopEnd)
+                                        .padding(6.dp)
+                                        .clip(CircleShape)
+                                        .background(Color(0x99000000))
+                                        .clickable { onToggleFavorite(card.id) }
+                                        .padding(4.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = if (isFav) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                                        contentDescription = "Star card",
+                                        tint = if (isFav) AmberGold else Color.White.copy(alpha = 0.8f),
+                                        modifier = Modifier.size(16.dp),
+                                    )
+                                }
                             } else {
                                 Box(
                                     modifier = Modifier
