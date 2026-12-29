@@ -106,7 +106,7 @@ fun HomeScreen(
             .fillMaxSize()
             .background(ParchmentBg),
     ) {
-        val isWide = maxWidth >= 680.dp
+        val isWide = this.maxWidth >= 680.dp
 
         Column(
             modifier = Modifier
@@ -152,19 +152,39 @@ fun HomeScreen(
                     }
                 }
 
-                Surface(
-                    shape = RoundedCornerShape(999.dp),
-                    color = CardPaper,
-                    border = BorderStroke(1.dp, CardBorder),
-                    modifier = Modifier.clickable { onToggleUnits() },
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(
-                        text = if (useMiles) "MI" else "KM",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = InkDark,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
-                    )
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = CardPaper,
+                        border = BorderStroke(1.dp, CardBorder),
+                        modifier = Modifier.clickable { onToggleSound() },
+                    ) {
+                        Text(
+                            text = if (soundEnabled) "🔊 ON" else "🔇 OFF",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (soundEnabled) ForestGreen else StampTerracotta,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        )
+                    }
+
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = CardPaper,
+                        border = BorderStroke(1.dp, CardBorder),
+                        modifier = Modifier.clickable { onToggleUnits() },
+                    ) {
+                        Text(
+                            text = if (useMiles) "MI" else "KM",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = InkDark,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                        )
+                    }
                 }
             }
 
