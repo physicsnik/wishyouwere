@@ -469,6 +469,37 @@ private fun AlbumDetailDialog(
                     color = InkDark,
                 )
 
+                Spacer(modifier = Modifier.height(10.dp))
+                val wikiSearchTerm = card.city.ifBlank { card.country }.replace(" ", "_")
+                val wikiUrl = "https://en.wikipedia.org/wiki/${Uri.encode(wikiSearchTerm)}"
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable {
+                            runCatching {
+                                context.startActivity(
+                                    Intent(Intent.ACTION_VIEW, Uri.parse(wikiUrl)),
+                                )
+                            }
+                        }
+                        .padding(vertical = 4.dp, horizontal = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = "Explore ${card.city} on Wikipedia",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = ForestGreen,
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.OpenInNew,
+                        contentDescription = "Open Wikipedia",
+                        tint = ForestGreen,
+                        modifier = Modifier.size(13.dp),
+                    )
+                }
+
                 val meta = cachedMeta
                 if (mode == PostcardMode.WIKIMEDIA && meta != null) {
                     Spacer(modifier = Modifier.height(8.dp))
