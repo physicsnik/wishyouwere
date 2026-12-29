@@ -272,24 +272,6 @@ fun AlbumScreen(
                                     wikiRepo = wikiRepo,
                                     modifier = Modifier.fillMaxSize(),
                                 )
-
-                                val isFav = favorites.contains(card.id)
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.TopEnd)
-                                        .padding(6.dp)
-                                        .clip(CircleShape)
-                                        .background(Color(0x99000000))
-                                        .clickable { onToggleFavorite(card.id) }
-                                        .padding(4.dp),
-                                ) {
-                                    Icon(
-                                        imageVector = if (isFav) Icons.Filled.Star else Icons.Outlined.StarBorder,
-                                        contentDescription = "Star card",
-                                        tint = if (isFav) AmberGold else Color.White.copy(alpha = 0.8f),
-                                        modifier = Modifier.size(16.dp),
-                                    )
-                                }
                             } else {
                                 Box(
                                     modifier = Modifier
@@ -317,13 +299,32 @@ fun AlbumScreen(
 
                         Spacer(modifier = Modifier.height(8.dp))
                         if (collected) {
-                            Text(
-                                text = card.city,
-                                style = MaterialTheme.typography.titleMedium,
-                                color = InkDark,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = card.city,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    color = InkDark,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                val isFav = favorites.contains(card.id)
+                                IconButton(
+                                    onClick = { onToggleFavorite(card.id) },
+                                    modifier = Modifier.size(26.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = if (isFav) Icons.Filled.Star else Icons.Outlined.StarBorder,
+                                        contentDescription = "Star card",
+                                        tint = if (isFav) AmberGold else InkMuted.copy(alpha = 0.5f),
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
                             Text(
                                 text = "${rec.bestScore} pts · ${Scoring.formatDistance(rec.bestDistanceKm, useMiles)}",
                                 style = MaterialTheme.typography.bodySmall,

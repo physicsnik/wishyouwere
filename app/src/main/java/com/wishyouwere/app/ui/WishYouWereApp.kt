@@ -230,7 +230,7 @@ fun WishYouWereApp() {
                     headerTitle = if (pState != null) "${pState.players[pState.playerIndex]}'s Turn" else s.title,
                     speedRunSeconds = if (s.isSpeedRun) speedRunTimeLeft else null,
                     favorites = favoriteCardIds,
-                    onToggleFavorite = { id -> favoriteCardIds = storage.toggleFavoriteCard(id) },
+                    onToggleFavorite = { id -> favoriteCardIds = HashSet(storage.toggleFavoriteCard(id)) },
                     onBack = { screen = Screen.Home },
                     onSwitchToCartoon = {
                         switchMode(PostcardMode.CARTOON)
