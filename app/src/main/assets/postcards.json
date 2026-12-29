@@ -6235,9 +6235,9 @@
       "themes": [
         "snow",
         "aurora",
-        "pine"
+        "reindeer"
       ],
-      "hint": "Snow-heavy pine forests and wooden log cabins shimmer under dancing green northern lights.",
+      "hint": "Snow-laden spruce forests, glowing log cabins, and a reindeer sleigh rest beneath swirling emerald aurora curtains.",
       "fact": "Official hometown of Santa Claus located right on the Arctic Circle in Finnish Lapland.",
       "mode": "cartoon",
       "assetPath": "cards/fi-rovaniemi-01.webp",
@@ -6259,10 +6259,10 @@
       "dateLabel": "21 Jun",
       "themes": [
         "gardens",
-        "cliffs",
+        "cablecar",
         "atlantic"
       ],
-      "hint": "Terraced botanical gardens and red tile roofs cascade down volcanic cliffs into deep Atlantic waters.",
+      "hint": "Terracotta-roofed whitewashed villas and botanical terraces cascade down volcanic slopes toward a cobalt Atlantic harbor beneath a cable car.",
       "fact": "Famous for levada irrigation channels, Madeira wine, and steep wicker toboggan street rides.",
       "mode": "cartoon",
       "assetPath": "cards/pt-funchal-01.webp",
@@ -6287,7 +6287,7 @@
         "cove",
         "mediterranean"
       ],
-      "hint": "Whitewashed hilltop fortress walls overlook pine-fringed Mediterranean coves and turquoise bays.",
+      "hint": "Sun-bleached stone fortress walls and stacked whitewashed houses rise above a pine-fringed turquoise Mediterranean cove.",
       "fact": "Dalt Vila, the fortified old town, preserves 16th-century Renaissance stone walls overlooking the harbor.",
       "mode": "cartoon",
       "assetPath": "cards/es-ibiza-01.webp",
@@ -6312,7 +6312,7 @@
         "bridge",
         "river"
       ],
-      "hint": "A grand pink-marble Roman amphitheater stands near a red-brick arched bridge over the winding Adige.",
+      "hint": "An arched red-brick bridge spans a curving emerald river below terracotta rooftops, cypress hills, and a grand Roman amphitheater.",
       "fact": "Home to a remarkably preserved 1st-century AD Roman Arena that still hosts open-air opera festivals.",
       "mode": "cartoon",
       "assetPath": "cards/it-verona-01.webp",
@@ -6337,7 +6337,7 @@
         "architecture",
         "river"
       ],
-      "hint": "Neoclassical limestone facades reflect in a thin sheet of water along a grand riverfront plaza.",
+      "hint": "Grand 18th-century neoclassical limestone facades mirror symmetrically in a thin sheet of water along a riverside plaza at dusk.",
       "fact": "Features the Miroir d'Eau, the world's largest reflecting pool covering 3,450 square meters.",
       "mode": "cartoon",
       "assetPath": "cards/fr-bordeaux-01.webp",
@@ -6362,7 +6362,7 @@
         "dome",
         "river"
       ],
-      "hint": "A grand sandstone bell-shaped church dome dominates a historic baroque skyline along the Elbe.",
+      "hint": "A grand sandstone bell-shaped baroque dome and ornate spires reflect across a broad river as classic paddle steamers glide past.",
       "fact": "Reconstructed stone by stone after WWII, the Frauenkirche features a massive 96-meter sandstone dome.",
       "mode": "cartoon",
       "assetPath": "cards/de-dresden-01.webp",
@@ -6387,7 +6387,7 @@
         "harbor",
         "windmills"
       ],
-      "hint": "Medieval stone battlements and fortified harbor towers stand above azure Aegean sea waters.",
+      "hint": "Medieval honey-stone battlements and three historic stone windmills line a harbor breakwater beside sapphire Aegean waters.",
       "fact": "Site of the ancient Colossus of Rhodes, one of the Seven Wonders of the Ancient World.",
       "mode": "cartoon",
       "assetPath": "cards/gr-rhodes-01.webp",
@@ -6410,9 +6410,9 @@
       "themes": [
         "spires",
         "library",
-        "college"
+        "autumn"
       ],
-      "hint": "A circular domed neoclassical library stands among golden limestone college quadrangle spires.",
+      "hint": "A circular honey-limestone domed library stands among Gothic college spires, parked bicycles, and golden autumn foliage.",
       "fact": "The Radcliffe Camera was built in 1737-1749 to house the Radcliffe Science Library.",
       "mode": "cartoon",
       "assetPath": "cards/gb-oxford-01.webp",
@@ -6437,7 +6437,7 @@
         "wooden",
         "fjords"
       ],
-      "hint": "Colorful wooden Hanseatic gable buildings line a bustling historic harbor backed by Seven Mountains.",
+      "hint": "Steep gabled wooden merchant warehouses painted in ochre, barn red, and cream line a calm harbor beneath forested hills.",
       "fact": "Bryggen wooden wharf dates back to the 14th-century Hanseatic League trading empire.",
       "mode": "cartoon",
       "assetPath": "cards/no-bergen-01.webp",
@@ -6459,10 +6459,10 @@
       "dateLabel": "29 Jun",
       "themes": [
         "alpine",
-        "lake",
+        "train",
         "snow"
       ],
-      "hint": "A mirror-like alpine lake cradled by snow-crested mountain peaks under crisp high-altitude sun.",
+      "hint": "Grand alpine palace hotels overlook a frozen snow-rimmed lake while a red mountain train curves past frosted larch trees and sunlit peaks.",
       "fact": "Hosted the Winter Olympics twice (1928 and 1948) and boasts over 300 sunny days per year.",
       "mode": "cartoon",
       "assetPath": "cards/ch-stmoritz-01.webp",
@@ -6484,10 +6484,10 @@
       "dateLabel": "30 Jun",
       "themes": [
         "temple",
-        "blossoms",
+        "autumn",
         "deer"
       ],
-      "hint": "A colossal wooden temple hall nestled among ancient cryptomeria pines and pink cherry blossom groves.",
+      "hint": "Spotted sika deer stroll past moss-covered stone lanterns and crimson autumn maples toward a monumental wooden temple hall.",
       "fact": "Todai-ji's Daibutsuden is one of the world's largest wooden buildings, housing a 15-meter bronze Buddha.",
       "mode": "cartoon",
       "assetPath": "cards/jp-nara-01.webp",
@@ -6512,7 +6512,7 @@
         "pagoda",
         "lanterns"
       ],
-      "hint": "Massive rectangular stone fortification walls with traditional corner watchtowers lit by red lanterns.",
+      "hint": "A towering multi-tiered brick pagoda rises behind crenellated stone city walls and watchtowers glowing with red lanterns at twilight.",
       "fact": "Eastern terminus of the Silk Road and home to the ancient Terracotta Army of Emperor Qin Shi Huang.",
       "mode": "cartoon",
       "assetPath": "cards/cn-xi-an-01.webp",
@@ -6535,9 +6535,9 @@
       "themes": [
         "nets",
         "palms",
-        "coastal"
+        "sunset"
       ],
-      "hint": "Cantilevered wooden Chinese fishing nets extend over calm Arabian Sea waters framed by coconut palms.",
+      "hint": "Cantilevered wooden fishing nets silhouette against a blazing amber Arabian Sea sunset beside swaying coconut palms.",
       "fact": "Introduced by Chinese traders from the court of Kublai Khan in the 14th century.",
       "mode": "cartoon",
       "assetPath": "cards/in-kochi-01.webp",
@@ -6562,7 +6562,7 @@
         "buddha",
         "lotus"
       ],
-      "hint": "A serene seated stone Buddha statue stands among lotus-filled moats and brick stupa ruins.",
+      "hint": "Weathered sandstone lotus-bud stupas, brick columns, and a serene seated Buddha reflect in a still lotus pond at sunrise.",
       "fact": "Capital of the first independent Thai Kingdom in the 13th century, meaning 'Dawn of Happiness'.",
       "mode": "cartoon",
       "assetPath": "cards/th-sukhothai-01.webp",
@@ -6587,7 +6587,7 @@
         "hands",
         "mountains"
       ],
-      "hint": "A shimmering pedestrian bridge held aloft by two massive weathered stone hands above forested mist peaks.",
+      "hint": "A curving golden pedestrian bridge cradled by two giant weathered stone hands spans misty emerald ridges overlooking the coast.",
       "fact": "The Golden Bridge at Ba Na Hills sits 1,400 meters above sea level surrounded by cloud forests.",
       "mode": "cartoon",
       "assetPath": "cards/vn-da-nang-01.webp",
@@ -6612,7 +6612,7 @@
         "lagoon",
         "bridge"
       ],
-      "hint": "Curved suspension cable bridge spans rainforest peaks above turquoise Andaman Sea limestone islands.",
+      "hint": "A sweeping curved suspension bridge spans lush rainforest mountain peaks overlooking turquoise Andaman Sea limestone islets.",
       "fact": "An archipelago of 99 tropical islands recognized as Southeast Asia's first UNESCO Global Geopark.",
       "mode": "cartoon",
       "assetPath": "cards/my-langkawi-01.webp",
@@ -6633,11 +6633,11 @@
       "year": 2026,
       "dateLabel": "06 Jul",
       "themes": [
-        "dragon",
         "savanna",
-        "beach"
+        "beach",
+        "islands"
       ],
-      "hint": "Pink sand beach cradled by arid savanna hills overlooking turquoise coral island bays.",
+      "hint": "Dramatic golden savanna ridges curve around crescent bays of turquoise water and blush-pink sand with a wooden sailboat offshore.",
       "fact": "Protected sanctuary for the Komodo dragon, the world's largest living species of lizard.",
       "mode": "cartoon",
       "assetPath": "cards/id-komodo-01.webp",
@@ -6660,9 +6660,9 @@
       "themes": [
         "travertine",
         "pools",
-        "white"
+        "ruins"
       ],
-      "hint": "Snow-white travertine terraces cascading down a hillside filled with aquamarine thermal spring water.",
+      "hint": "Gleaming snow-white travertine terraces brimming with milky-turquoise thermal pools cascade down a hillside below ancient Roman ruins.",
       "fact": "Name translates to 'Cotton Castle' in Turkish, formed by calcium carbonate deposits over millennia.",
       "mode": "cartoon",
       "assetPath": "cards/tr-pamukkale-01.webp",
@@ -6687,7 +6687,7 @@
         "pagoda",
         "mist"
       ],
-      "hint": "A Chinese pagoda perched on a hill overlooks an emerald mountain lake wrapped in morning mist.",
+      "hint": "A red-eaved hilltop pagoda overlooks mirror-still jade-green mountain waters, wooden rowboats at a pier, and misty layered ridges.",
       "fact": "Taiwan's largest lake, named because its eastern side resembles the sun and western side a crescent moon.",
       "mode": "cartoon",
       "assetPath": "cards/tw-sun-moon-lake-01.webp",
@@ -6712,7 +6712,7 @@
         "colorful",
         "coastal"
       ],
-      "hint": "A vibrant terraced hillside village of pastel painted houses stepped down toward a bustling port bay.",
+      "hint": "A cascading hillside village of pastel-painted houses steps down toward a sparkling port bay and a sweeping suspension bridge.",
       "fact": "Gamcheon Culture Village was built by refugees in the 1950s and transformed into an arts district.",
       "mode": "cartoon",
       "assetPath": "cards/kr-busan-01.webp",
@@ -6737,7 +6737,7 @@
         "waterfall",
         "pine"
       ],
-      "hint": "Sheer granite monolith dome rises above alpine pine meadows and plunging white waterfalls.",
+      "hint": "Towering granite monolith cliffs and a rounded dome glow in golden alpenglow above pine forests, a winding river, and a plunging waterfall.",
       "fact": "Half Dome towers 1,444 meters above the valley floor in California's Sierra Nevada mountains.",
       "mode": "cartoon",
       "assetPath": "cards/us-yosemite-01.webp",
@@ -6762,7 +6762,7 @@
         "gondola",
         "peaks"
       ],
-      "hint": "Snowy evergreen mountain resort slopes connected by high alpine gondola cables across deep valleys.",
+      "hint": "A bright red alpine gondola glides across a snow-covered spruce valley between jagged peaks and a cozy timber ski village.",
       "fact": "Features the Peak 2 Peak Gondola, holding world records for longest unsupported cable span.",
       "mode": "cartoon",
       "assetPath": "cards/ca-whistler-01.webp",
@@ -6787,7 +6787,7 @@
         "granite",
         "pacific"
       ],
-      "hint": "A dramatic natural sea arch carved from golden granite cliffs where desert meets crashing Pacific waves.",
+      "hint": "A sculpted honey-gold granite sea arch rises from deep turquoise waves with pelicans and sailboats where desert cliffs meet the ocean.",
       "fact": "El Arco stands at Land's End, the southernmost tip of the Baja California Peninsula.",
       "mode": "cartoon",
       "assetPath": "cards/mx-cabo-san-lucas-01.webp",
@@ -6812,7 +6812,7 @@
         "dunes",
         "palms"
       ],
-      "hint": "A tiny blue desert lake encircled by palm trees nestled within colossal golden sand dunes.",
+      "hint": "A palm-ringed emerald desert lagoon and adobe lodges nestle deep within towering wind-carved amber sand dunes at sunset.",
       "fact": "Built around a natural desert lagoon in southwestern Peru, known as the 'Oasis of America'.",
       "mode": "cartoon",
       "assetPath": "cards/pe-huacachina-01.webp",
@@ -6837,7 +6837,7 @@
         "lagoons",
         "white"
       ],
-      "hint": "Endless rolling white sand dunes interspersed with crystal turquoise rainwater lagoons.",
+      "hint": "Endless rolling waves of creamy-white sand dunes cradle luminous turquoise rainwater lagoons stretching toward the Atlantic horizon.",
       "fact": "Rainy season water gets trapped between sand dunes by impermeable rock layers below.",
       "mode": "cartoon",
       "assetPath": "cards/br-lencois-maranhenses-01.webp",
@@ -6859,10 +6859,10 @@
       "dateLabel": "15 Jul",
       "themes": [
         "stilt",
-        "churches",
+        "colorful",
         "coastal"
       ],
-      "hint": "Brightly painted wooden stilt houses reflect in coastal waters near shingled wooden churches.",
+      "hint": "Vibrant rows of brightly painted timber stilt houses reflect in calm tidal inlet waters with wooden fishing boats and green hills.",
       "fact": "Famous for 16 UNESCO-listed wooden churches built entirely without metal nails in the 18th-19th centuries.",
       "mode": "cartoon",
       "assetPath": "cards/cl-chiloe-01.webp",
@@ -6883,11 +6883,11 @@
       "year": 2026,
       "dateLabel": "16 Jul",
       "themes": [
-        "canyon",
+        "colonial",
         "cacti",
-        "red rock"
+        "canyon"
       ],
-      "hint": "Towering red sandstone canyon walls dotted with giant cardón cacti under clear Andean skies.",
+      "hint": "Ornate terracotta-and-cream colonial church towers stand framed against striated red-and-ochre Andean ridges and tall cardón cacti.",
       "fact": "Quebrada de las Conchas features dramatic multi-colored rock formations shaped by wind and water.",
       "mode": "cartoon",
       "assetPath": "cards/ar-salta-01.webp",
@@ -6912,7 +6912,7 @@
         "valley",
         "mist"
       ],
-      "hint": "Slender Quindío wax palms towering up to 60 meters above emerald cloud forest valleys.",
+      "hint": "Impossibly tall slender wax palms rise from misty emerald cloud-forest hills above a colorful Andean coffee-town lane.",
       "fact": "The Cocora Valley is home to Colombia's national tree, the world's tallest palm species.",
       "mode": "cartoon",
       "assetPath": "cards/co-salento-01.webp",
@@ -6935,9 +6935,9 @@
       "themes": [
         "moss",
         "oaks",
-        "river"
+        "fountain"
       ],
-      "hint": "Draped Spanish moss flows from giant live oak trees over historic cobblestone riverfront streets.",
+      "hint": "An ornate white cast-iron fountain and pastel antebellum brick townhouses rest beneath arching live oaks draped in silvery Spanish moss.",
       "fact": "Savannah was laid out in 1733 with a grid of 24 historic public squares lined with historic homes.",
       "mode": "cartoon",
       "assetPath": "cards/us-savannah-river-01.webp",
@@ -6958,11 +6958,11 @@
       "year": 2026,
       "dateLabel": "19 Jul",
       "themes": [
-        "beach",
+        "lighthouse",
         "cliffs",
         "caribbean"
       ],
-      "hint": "A 7-mile crescent of white coral sand and dramatic cliffside bars overlooking Caribbean sunsets.",
+      "hint": "Sculpted limestone cliffs and a whitewashed lighthouse overlook a blazing Caribbean sunset and a sweeping crescent of white coral sand.",
       "fact": "Rick's Cafe on Negril's West End cliffs has been a world-famous cliff diving spot since 1974.",
       "mode": "cartoon",
       "assetPath": "cards/jm-negril-01.webp",
@@ -6983,11 +6983,11 @@
       "year": 2026,
       "dateLabel": "20 Jul",
       "themes": [
-        "red sea",
+        "red_sea",
         "reef",
         "mountains"
       ],
-      "hint": "Deep sapphire Red Sea coral lagoon backed by stark pink granite Sinai desert mountains.",
+      "hint": "Rugged terracotta desert mountains drop straight into turquoise Red Sea coral shallows beside a lantern-lit seaside promenade.",
       "fact": "Famous for the Blue Hole, a submarine sinkhole 100+ meters deep right off the coastline.",
       "mode": "cartoon",
       "assetPath": "cards/eg-dahab-01.webp",
@@ -7012,7 +7012,7 @@
         "clay",
         "desert"
       ],
-      "hint": "An earthen clay ksar fortress with geometric tower patterns along a dry desert riverbed.",
+      "hint": "Tiered ochre earthen mud-brick kasbah towers rise up a desert hillside above a palm-lined oasis river and distant snow-dusted peaks.",
       "fact": "Aït Benhaddou is a pre-Saharan habitat of clay buildings featured in Gladiator and Game of Thrones.",
       "mode": "cartoon",
       "assetPath": "cards/ma-ouarzazate-01.webp",
@@ -7037,7 +7037,7 @@
         "acacia",
         "wildlife"
       ],
-      "hint": "Flat-topped umbrella acacia trees dotting golden savanna plains under a dramatic African sunset.",
+      "hint": "Flat-topped umbrella acacias, granite kopjes, giraffes, and migrating wildebeest cross vast golden savanna plains at sunset.",
       "fact": "Hosts the Great Migration, where 1.5 million wildebeest and zebras move annually in search of rain.",
       "mode": "cartoon",
       "assetPath": "cards/tz-serengeti-01.webp",
@@ -7062,7 +7062,7 @@
         "bridge",
         "cliffs"
       ],
-      "hint": "Suspension footbridges spanning deep river gorges where dense coastal forest meets roaring ocean surf.",
+      "hint": "A slender timber suspension bridge spans a rocky river gorge where steep emerald coastal forests meet foaming turquoise surf.",
       "fact": "Tsitsikamma National Park protects a coastal reserve of ancient yellowwood trees and marine life.",
       "mode": "cartoon",
       "assetPath": "cards/za-garden-route-01.webp",
@@ -7087,7 +7087,7 @@
         "dunes",
         "ocean"
       ],
-      "hint": "Towering desert dunes plunging straight into cold Atlantic ocean waves near rusting shipwrecks.",
+      "hint": "Towering burnt-orange desert dunes plunge straight into foaming slate-blue Atlantic surf beside the weathered ribs of a coastal shipwreck.",
       "fact": "Named by bushmen as 'The Land God Made in Anger' due to harsh desert conditions meeting heavy ocean fog.",
       "mode": "cartoon",
       "assetPath": "cards/na-skeleton-coast-01.webp",
@@ -7109,10 +7109,10 @@
       "dateLabel": "25 Jul",
       "themes": [
         "basalt",
-        "plateau",
+        "waterfall",
         "highlands"
       ],
-      "hint": "Jagged basalt mountain pinnacles and precipitous escarpment gorges carpeted in afro-alpine flora.",
+      "hint": "Jagged volcanic basalt escarpments drop into misty canyons with a ribbon waterfall and giant Afro-alpine lobelias along the plateau rim.",
       "fact": "Known as the 'Chessboard of the Gods' due to erosion creating dramatic cliff precipices up to 1,500m deep.",
       "mode": "cartoon",
       "assetPath": "cards/et-simien-01.webp",
@@ -7137,7 +7137,7 @@
         "pastel",
         "bougainvillea"
       ],
-      "hint": "Pastel red and mustard colonial balconies draped in carmine bougainvillea above tranquil car-free lanes.",
+      "hint": "Pastel ochre and coral colonial stone houses draped in magenta bougainvillea line a sandy cove of painted wooden pirogues.",
       "fact": "A UNESCO World Heritage island off Dakar preserving the historic House of Slaves memorial.",
       "mode": "cartoon",
       "assetPath": "cards/sn-goree-01.webp",
@@ -7162,7 +7162,7 @@
         "lake",
         "palace"
       ],
-      "hint": "Violet jacaranda trees surround a central lake reflecting hilltop royal palace stone towers.",
+      "hint": "Tiered terracotta hillside houses climb steeply toward a stone hilltop palace above a tranquil lake ringed by purple jacarandas.",
       "fact": "Lake Anosy was created in the 18th century and is lined with purple jacaranda blossoms in October.",
       "mode": "cartoon",
       "assetPath": "cards/mg-anosy-01.webp",
@@ -7187,7 +7187,7 @@
         "beach",
         "palms"
       ],
-      "hint": "Traditional wooden dhow sailboats with white triangular sails gliding on Indian Ocean coral shallows.",
+      "hint": "Powdery white coral sand lined with leaning coconut palms borders shimmering Indian Ocean reef shallows and a white-sailed wooden dhow.",
       "fact": "Consistently voted Africa's leading beach destination with lush coastal rainforests behind soft coral sands.",
       "mode": "cartoon",
       "assetPath": "cards/ke-diani-01.webp",
@@ -7212,7 +7212,7 @@
         "trees",
         "sunset"
       ],
-      "hint": "Silhouetted dead leadwood tree trunks rising from vast waters against flaming fiery orange sunsets.",
+      "hint": "Sculptural pale drowned tree trunks rise out of mirror-calm crimson-and-gold sunset waters beside a classic wooden houseboat.",
       "fact": "World's largest man-made lake by volume, created by damming the Zambezi River in 1958.",
       "mode": "cartoon",
       "assetPath": "cards/zw-kariba-01.webp",
@@ -7237,7 +7237,7 @@
         "limestone",
         "ocean"
       ],
-      "hint": "Dramatic limestone sea stacks rising up to 45 meters high from crashing Southern Ocean surf.",
+      "hint": "Towering weathered ochre limestone sea stacks rise from foaming turquoise Southern Ocean surf beneath sheer coastal cliffs at sunset.",
       "fact": "Carved out of limestone cliffs over 10-20 million years by Southern Ocean wind and wave erosion.",
       "mode": "cartoon",
       "assetPath": "cards/au-great-ocean-road-01.webp",
@@ -7262,7 +7262,7 @@
         "emerald",
         "lakes"
       ],
-      "hint": "Vibrant emerald green crater lakes amid active volcanic cones and steam vents.",
+      "hint": "Glowing emerald volcanic crater lakes nestle on dark lava ridges beneath a symmetrical snow-dusted volcanic cone.",
       "fact": "New Zealand's oldest national park and a UNESCO Dual World Heritage site for natural and cultural values.",
       "mode": "cartoon",
       "assetPath": "cards/nz-tongariro-01.webp",
@@ -7285,9 +7285,9 @@
       "themes": [
         "lagoon",
         "palms",
-        "caves"
+        "island"
       ],
-      "hint": "A chain of 20 volcanic islands with sheer green summits bordering crystal lagoons and hidden limestone caves.",
+      "hint": "Dramatic green volcanic island peaks curve around a crescent white-sand beach, leaning palms, and translucent aquamarine coral lagoon.",
       "fact": "Famous for the Sawa-i-Lau limestone caves, sacred swimming chambers steeped in Fijian mythology.",
       "mode": "cartoon",
       "assetPath": "cards/fj-yasawa-01.webp",
@@ -7308,11 +7308,11 @@
       "year": 2026,
       "dateLabel": "02 Aug",
       "themes": [
-        "temple",
-        "sacred",
-        "lagoon"
+        "lagoon",
+        "canoes",
+        "peaks"
       ],
-      "hint": "Sacred basalt stone marae temple platforms by calm lagoon waters at the foot of Mount Temehani.",
+      "hint": "Dramatic flat-topped emerald mountain ridges rise behind a palm-fringed turquoise lagoon crossed by wooden outrigger canoes.",
       "fact": "Taputapuatea on Raiatea was the spiritual heart of ancient Polynesian voyagers across the Pacific.",
       "mode": "cartoon",
       "assetPath": "cards/pf-raiatea-01.webp",
@@ -7337,7 +7337,7 @@
         "limestone",
         "lagoon"
       ],
-      "hint": "Mushroom-shaped emerald limestone islets undercut by tide lines in electric-blue lagoon waters.",
+      "hint": "Lush emerald mushroom-shaped limestone islets rise out of electric-turquoise coral lagoons and deep-cobalt channels dotted with kayaks.",
       "fact": "Home to Jellyfish Lake, an isolated marine lake where stingless golden jellyfish migrate daily.",
       "mode": "cartoon",
       "assetPath": "cards/pw-rock-islands-01.webp",
@@ -7362,7 +7362,7 @@
         "coral",
         "lagoon"
       ],
-      "hint": "Tall slender native Cook pine trees fringing turquoise coral lagoons and white sand bays.",
+      "hint": "Tall slender columnar pine trees frame powdery white sand and turquoise coral lagoon waters with a wooden outrigger sailboat.",
       "fact": "Named 'Isle of Pines' by Captain James Cook in 1774 due to tall Araucaria columnaris trees.",
       "mode": "cartoon",
       "assetPath": "cards/nc-isle-of-pines-01.webp",
@@ -7384,10 +7384,10 @@
       "dateLabel": "05 Aug",
       "themes": [
         "whales",
-        "fjord",
+        "sailboats",
         "coral"
       ],
-      "hint": "Fjord-like sheltered coral waterways where humpback whales nurse calves in warm tropical bays.",
+      "hint": "Forested coral-limestone islands enclose a calm deep-turquoise archipelago bay dotted with cruising sailboats and a surfacing whale tail.",
       "fact": "One of the few places on earth where travelers can legally swim in the wild with humpback whales.",
       "mode": "cartoon",
       "assetPath": "cards/to-vava-u-01.webp",
@@ -7412,7 +7412,7 @@
         "beach",
         "palms"
       ],
-      "hint": "Open thatched-roof beach fale huts lining pristine white coral sands under coconut palms.",
+      "hint": "Open-sided thatched wooden beach fales line a sweeping white sand cove beneath swaying coconut palms facing a volcanic islet.",
       "fact": "Lalomanu offers views of uninhabited Namua island and marine protected reef sanctuaries.",
       "mode": "cartoon",
       "assetPath": "cards/ws-lalomanu-01.webp",
@@ -7434,10 +7434,10 @@
       "dateLabel": "07 Aug",
       "themes": [
         "reef",
-        "dhow",
-        "wrecks"
+        "canoes",
+        "volcano"
       ],
-      "hint": "Lush tropical islets surrounded by world-class coral reefs and shallow WWII shipwreck lagoons.",
+      "hint": "Palm-fringed coral reef islets and glowing turquoise lagoon shallows with traditional dugout canoes face a distant blue volcanic cone.",
       "fact": "Includes Kennedy Island, where JFK swam to safety after his PT-109 boat was sunk in 1943.",
       "mode": "cartoon",
       "assetPath": "cards/sb-gizo-01.webp",
@@ -7462,7 +7462,7 @@
         "ruins",
         "canals"
       ],
-      "hint": "Ancient basalt stone city built on 92 artificial islets linked by tidal coral canals.",
+      "hint": "Monumental stacked dark prismatic basalt-log megalithic ruins rise directly out of mangrove-lined tidal turquoise canals beneath jungle peaks.",
       "fact": "Known as the 'Venice of the Pacific', constructed with massive hexagonal basalt logs up to 50 tons.",
       "mode": "cartoon",
       "assetPath": "cards/fm-nan-madol-01.webp",

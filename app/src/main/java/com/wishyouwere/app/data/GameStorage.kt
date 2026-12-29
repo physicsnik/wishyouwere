@@ -42,6 +42,12 @@ class GameStorage(context: Context) {
         return current
     }
 
+    fun isFirstRunDone(): Boolean = prefs.getBoolean("first_run_done", false)
+
+    fun setFirstRunDone(done: Boolean = true) {
+        prefs.edit().putBoolean("first_run_done", done).apply()
+    }
+
     fun loadModeState(mode: PostcardMode): PersistedModeState {
         val raw = prefs.getString("mode_state_${mode.key}", null) ?: return PersistedModeState()
         return runCatching {

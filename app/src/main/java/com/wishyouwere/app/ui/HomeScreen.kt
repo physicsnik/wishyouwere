@@ -82,6 +82,7 @@ fun HomeScreen(
     onSelectMode: (PostcardMode) -> Unit,
     onToggleUnits: () -> Unit,
     onToggleSound: () -> Unit = {},
+    onOpenWalkthrough: () -> Unit = {},
     onPlayDaily: () -> Unit,
     onViewDailySummary: () -> Unit,
     onPlayPractice: (String?) -> Unit,
@@ -153,9 +154,24 @@ fun HomeScreen(
                 }
 
                 Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = CardPaper,
+                        border = BorderStroke(1.dp, CardBorder),
+                        modifier = Modifier.clickable { onOpenWalkthrough() },
+                    ) {
+                        Text(
+                            text = "❓ Help",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = InkDark,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        )
+                    }
+
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = CardPaper,
@@ -163,11 +179,11 @@ fun HomeScreen(
                         modifier = Modifier.clickable { onToggleSound() },
                     ) {
                         Text(
-                            text = if (soundEnabled) "🔊 ON" else "🔇 OFF",
+                            text = if (soundEnabled) "🔊" else "🔇",
                             style = MaterialTheme.typography.labelSmall,
                             color = if (soundEnabled) ForestGreen else StampTerracotta,
                             fontWeight = FontWeight.Bold,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
                         )
                     }
 
@@ -188,7 +204,45 @@ fun HomeScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(14.dp))
+
+            // Passport Quick Stats Banner
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { onOpenAlbum() },
+                shape = RoundedCornerShape(14.dp),
+                color = CardPaper,
+                border = BorderStroke(1.dp, CardBorder),
+                shadowElevation = 2.dp,
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("Passport", style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold, color = InkDark)
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Column {
+                            Text(
+                                text = "Level: ${if (albumCount >= 50) "Global Ambassador" else if (albumCount >= 20) "Seasoned Traveler" else "Novice Explorer"}",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = InkDark,
+                            )
+                            Text(
+                                text = "$albumCount destinations stamped in ${selectedMode.shortLabel}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = InkMuted,
+                            )
+                        }
+                    }
+                    Text("Album ➔", style = MaterialTheme.typography.labelSmall, color = accent, fontWeight = FontWeight.Bold)
+                }
+            }
+
+            Spacer(modifier = Modifier.height(14.dp))
 
             // Two-mode switcher: Cartoons | Real Photos
             PostcardModeToggle(

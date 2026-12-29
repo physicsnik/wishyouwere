@@ -47,6 +47,7 @@ private sealed class Screen {
         val issueNumber: Int?,
     ) : Screen()
     data object Album : Screen()
+    data object Onboarding : Screen()
     data object PassAndPlaySetup : Screen()
     data class PassAndPlayHandoff(
         val players: List<String>,
@@ -138,6 +139,7 @@ fun WishYouWereApp() {
                     soundEnabled = !soundEnabled
                     storage.setSoundEnabled(soundEnabled)
                 },
+                onOpenWalkthrough = { screen = Screen.Onboarding },
                 onPlayDaily = {
                     val existing = dailyProgress?.results ?: emptyList()
                     val firstUnanswered = dailyDeck.indexOfFirst { c -> existing.none { it.cardId == c.id } }
@@ -279,6 +281,13 @@ fun WishYouWereApp() {
                 results = s.results,
                 useMiles = useMiles,
                 onDone = { screen = Screen.Home },
+            )
+
+            is Screen.Onboarding -> OnboardingWalkthroughScreen(
+                onComplete = {
+                    storage.setFirstRunDone(true)
+                    screen = Screen.Home
+                },
             )
 
             is Screen.Album -> AlbumScreen(
