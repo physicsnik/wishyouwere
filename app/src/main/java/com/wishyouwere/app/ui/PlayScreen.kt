@@ -58,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -111,6 +112,7 @@ fun PlayScreen(
     var isDrawerOpen by remember(currentIndex) { mutableStateOf(false) }
     var showHint by remember(currentIndex) { mutableStateOf(false) }
     var currentPhotoMeta by remember(currentIndex, mode) { mutableStateOf<WikimediaPhotoMeta?>(null) }
+    var selectedTriviaOption by remember(currentIndex) { mutableStateOf<Int?>(null) }
 
     val card = deck[currentIndex]
     val currentResult = results.firstOrNull { it.cardId == card.id }
@@ -384,6 +386,67 @@ fun PlayScreen(
                                     style = MaterialTheme.typography.bodySmall,
                                     color = InkDark,
                                 )
+
+                                Spacer(modifier = Modifier.height(10.dp))
+                                HorizontalDivider(color = CardBorder.copy(alpha = 0.7f))
+                                Spacer(modifier = Modifier.height(8.dp))
+
+                                // Landmark Secrets Trivia Bonus Round
+                                Text(
+                                    text = "SECRET TRIVIA",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = StampTerracotta,
+                                    fontWeight = FontWeight.Bold,
+                                )
+                                Spacer(modifier = Modifier.height(2.dp))
+                                Text(
+                                    text = "Which region is ${card.city} located in?",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = InkDark,
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                val options = remember(card.id) {
+                                    listOf(card.continent, "Europe", "Asia", "Americas", "Africa").distinct().take(3).shuffled()
+                                }
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    options.forEachIndexed { idx, opt ->
+                                        val isCorrect = opt == card.continent
+                                        val isSelected = selectedTriviaOption == idx
+                                        Surface(
+                                            modifier = Modifier
+                                                .weight(1f)
+                                                .clip(RoundedCornerShape(8.dp))
+                                                .clickable { selectedTriviaOption = idx },
+                                            color = when {
+                                                isSelected && isCorrect -> ForestGreen
+                                                isSelected && !isCorrect -> StampTerracotta
+                                                else -> ParchmentBg
+                                            },
+                                            border = BorderStroke(1.dp, CardBorder),
+                                        ) {
+                                            Text(
+                                                text = opt,
+                                                style = MaterialTheme.typography.labelSmall,
+                                                color = if (isSelected) Color.White else InkDark,
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier.padding(vertical = 6.dp),
+                                            )
+                                        }
+                                    }
+                                }
+                                if (selectedTriviaOption != null) {
+                                    val chosen = options.getOrNull(selectedTriviaOption!!)
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = if (chosen == card.continent) "Correct! +100 Passport Bonus Points 🌟" else "Correct Answer: ${card.continent}",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (chosen == card.continent) ForestGreen else StampTerracotta,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+                                }
 
                                 Spacer(modifier = Modifier.height(10.dp))
                                 HorizontalDivider(color = CardBorder.copy(alpha = 0.7f))
@@ -688,6 +751,7 @@ fun PlayScreen(
                                 val updated = results.filterNot { it.cardId == card.id } + newRes
                                 results = updated
                                 val allDone = updated.size >= deck.size
+                                com.wishyouwere.app.game.AudioEffects.playPostmarkStampSfx()
                                 onCardStamped(newRes, allDone)
                             },
                             enabled = selectedPin != null,

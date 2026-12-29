@@ -73,6 +73,7 @@ fun WorldMapCanvas(
     guessPin: LatLon? = null,
     targetPin: LatLon? = null,
     extraArcs: List<MapArc> = emptyList(),
+    ghostPins: List<LatLon> = emptyList(),
     onDropPin: ((LatLon) -> Unit)? = null,
 ) {
     val context = LocalContext.current
@@ -171,6 +172,7 @@ fun WorldMapCanvas(
                                 val ny = (tap.y - top) / drawH
                                 if (nx in 0f..1f && ny in 0f..1f) {
                                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    com.wishyouwere.app.game.AudioEffects.playPinDropSfx()
                                     cb(GeoMath.normalizedToLatLon(nx, ny))
                                 }
                             }
@@ -228,6 +230,10 @@ fun WorldMapCanvas(
                     drawMapPin(toScreen(arc.from), StampTerracotta, radius = 6.5f)
                     drawMapPin(toScreen(arc.to), ForestGreen, radius = 8f)
                 }
+            }
+
+            ghostPins.forEach { gp ->
+                drawMapPin(toScreen(gp), Color(0xAA7A6A7A), radius = 9f)
             }
 
             if (targetPin != null && extraArcs.isEmpty()) {

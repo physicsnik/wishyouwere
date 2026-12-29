@@ -62,6 +62,7 @@ import com.wishyouwere.app.game.Scoring
 import com.wishyouwere.app.ui.components.PostcardModeToggle
 import com.wishyouwere.app.ui.components.PostcardThumb
 import com.wishyouwere.app.ui.components.PostcardVisual
+import com.wishyouwere.app.ui.theme.AmberGold
 import com.wishyouwere.app.ui.theme.CardBorder
 import com.wishyouwere.app.ui.theme.CardPaper
 import com.wishyouwere.app.ui.theme.ForestGreen
@@ -141,13 +142,37 @@ fun AlbumScreen(
         Spacer(modifier = Modifier.height(10.dp))
 
         if (showAchievements) {
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(1),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-                modifier = Modifier.fillMaxSize(),
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = 16.dp),
             ) {
-                items(achievements, key = { it.id }) { ach ->
+                Surface(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color(0xFF38283A),
+                    border = BorderStroke(1.2.dp, AmberGold),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text("PASSPORT & TRAVEL JOURNAL", style = MaterialTheme.typography.labelSmall, color = AmberGold, fontWeight = FontWeight.Bold)
+                        Spacer(modifier = Modifier.height(4.dp))
+                        val countriesCount = records.keys.mapNotNull { k -> cards.firstOrNull { it.id == k }?.country }.toSet().size
+                        Text("$countriesCount Countries Visited · ${records.size} Stamps Collected", style = MaterialTheme.typography.bodySmall, color = Color.White)
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(1),
+                    contentPadding = PaddingValues(bottom = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    items(achievements, key = { it.id }) { ach ->
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(12.dp),
@@ -184,6 +209,7 @@ fun AlbumScreen(
                         }
                     }
                 }
+            }
             }
         } else {
 

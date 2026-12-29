@@ -64,6 +64,17 @@ object GeoMath {
         return directions[idx.coerceIn(0, 7)]
     }
 
+    fun subsolarPoint(timeMs: Long = System.currentTimeMillis()): LatLon {
+        val cal = java.util.Calendar.getInstance(java.util.TimeZone.getTimeZone("UTC"))
+        cal.timeInMillis = timeMs
+        val dayOfYear = cal.get(java.util.Calendar.DAY_OF_YEAR)
+        val hour = cal.get(java.util.Calendar.HOUR_OF_DAY) + cal.get(java.util.Calendar.MINUTE) / 60.0
+        val declination = -23.44 * cos(Math.toRadians((360.0 / 365.24) * (dayOfYear + 10)))
+        val rawLon = 180.0 - (hour / 24.0) * 360.0
+        val lon = if (rawLon > 180.0) rawLon - 360.0 else if (rawLon < -180.0) rawLon + 360.0 else rawLon
+        return LatLon(lat = declination, lon = lon)
+    }
+
     /**
      * Generates great-circle segments split cleanly at the antimeridian so arcs never slash across the map.
      */
