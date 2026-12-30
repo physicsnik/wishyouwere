@@ -73,6 +73,7 @@ import com.xx.wishyouwere.data.ScheduledIssue
 import com.xx.wishyouwere.game.Scoring
 import com.xx.wishyouwere.ui.components.PostcardModeToggle
 import com.xx.wishyouwere.ui.theme.AmberGold
+import com.xx.wishyouwere.ui.theme.AppThemeStyle
 import com.xx.wishyouwere.ui.theme.CardBorder
 import com.xx.wishyouwere.ui.theme.CardPaper
 import com.xx.wishyouwere.ui.theme.ForestGreen
@@ -90,11 +91,13 @@ fun HomeScreen(
     dailyProgress: DailyIssueProgress?,
     useMiles: Boolean,
     soundEnabled: Boolean = true,
+    currentThemeStyle: AppThemeStyle = AppThemeStyle.PARCHMENT,
     onSelectMode: (PostcardMode) -> Unit,
     onToggleUnits: () -> Unit,
     onToggleSound: () -> Unit = {},
     onToggleAds: () -> Unit = {},
     onOpenWalkthrough: () -> Unit = {},
+    onSelectThemeStyle: (AppThemeStyle) -> Unit = {},
     onPlayDaily: () -> Unit,
     onViewDailySummary: () -> Unit,
     onPlayPractice: (String?) -> Unit,
@@ -112,6 +115,7 @@ fun HomeScreen(
 
     var selectedRegion by rememberSaveable { mutableStateOf("All") }
     var showChallengeDialog by rememberSaveable { mutableStateOf(false) }
+    var showThemeDialog by remember { mutableStateOf(false) }
     var challengeInput by rememberSaveable { mutableStateOf("") }
     var titleClickCount by remember { mutableIntStateOf(0) }
     var lastTitleClickTime by remember { mutableLongStateOf(0L) }
@@ -189,6 +193,21 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Surface(
+                        shape = RoundedCornerShape(999.dp),
+                        color = CardPaper,
+                        border = BorderStroke(1.dp, CardBorder),
+                        modifier = Modifier.clickable { showThemeDialog = true },
+                    ) {
+                        Text(
+                            text = "🎨 Theme",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = InkDark,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                        )
+                    }
+
                     Surface(
                         shape = RoundedCornerShape(999.dp),
                         color = CardPaper,

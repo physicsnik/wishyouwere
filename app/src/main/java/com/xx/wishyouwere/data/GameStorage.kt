@@ -64,6 +64,12 @@ class GameStorage(context: Context) {
         prefs.edit().putBoolean("ads_enabled", enabled).apply()
     }
 
+    fun getThemeStyle(): AppThemeStyle = AppThemeStyle.fromKey(prefs.getString("app_theme_style", AppThemeStyle.PARCHMENT.key))
+
+    fun setThemeStyle(style: AppThemeStyle) {
+        prefs.edit().putString("app_theme_style", style.key).apply()
+    }
+
     fun getTravelerName(): String = prefs.getString("traveler_name", "Global Explorer") ?: "Global Explorer"
 
     fun setTravelerName(name: String) {

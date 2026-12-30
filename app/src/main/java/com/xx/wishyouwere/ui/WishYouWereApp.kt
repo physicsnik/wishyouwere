@@ -89,6 +89,7 @@ fun WishYouWereApp() {
     var useMiles by remember { mutableStateOf(storage.getUseMiles()) }
     var soundEnabled by remember { mutableStateOf(storage.getSoundEnabled()) }
     var adsEnabled by remember { mutableStateOf(storage.getAdsEnabled()) }
+    var currentThemeStyle by remember { mutableStateOf(storage.getThemeStyle()) }
     var favoriteCardIds by remember { mutableStateOf(storage.getFavoriteCardIds()) }
     var modeState by remember(selectedMode) { mutableStateOf(storage.loadModeState(selectedMode)) }
     var screen by remember { mutableStateOf<Screen>(Screen.Home) }
@@ -129,7 +130,7 @@ fun WishYouWereApp() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(ParchmentBg)
+            .background(currentThemeStyle.bgColor)
             .systemBarsPadding(),
     ) {
         if (adsEnabled) {
@@ -146,6 +147,7 @@ fun WishYouWereApp() {
                     dailyProgress = dailyProgress,
                     useMiles = useMiles,
                     soundEnabled = soundEnabled,
+                    currentThemeStyle = currentThemeStyle,
                     onSelectMode = { switchMode(it) },
                     onToggleUnits = {
                         useMiles = !useMiles
@@ -154,6 +156,10 @@ fun WishYouWereApp() {
                     onToggleSound = {
                         soundEnabled = !soundEnabled
                         storage.setSoundEnabled(soundEnabled)
+                    },
+                    onSelectThemeStyle = { style ->
+                        currentThemeStyle = style
+                        storage.setThemeStyle(style)
                     },
                     onToggleAds = {
                         adsEnabled = !adsEnabled

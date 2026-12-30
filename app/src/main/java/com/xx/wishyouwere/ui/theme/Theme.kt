@@ -21,11 +21,56 @@ val AmberGold = Color(0xFFC58A2B)
 val OceanSlate = Color(0xFF4F7A8A)
 val SoftErrorBg = Color(0xFFF4DFDA)
 
-enum class AppThemeStyle(val key: String, val label: String, val bgHex: Long) {
-    PARCHMENT("parchment", "📜 Parchment", 0xFFF6EFE2),
-    MIDNIGHT("midnight", "🌙 Midnight", 0xFF121721),
-    OCEAN("ocean", "🌊 Ocean", 0xFF0D2534),
-    TERRACOTTA("terracotta", "🏜️ Terracotta", 0xFF2D1C1B);
+enum class AppThemeStyle(
+    val key: String,
+    val label: String,
+    val iconEmoji: String,
+    val bgColor: Color,
+    val cardColor: Color,
+    val cardBorderColor: Color,
+    val inkDarkColor: Color,
+    val inkMutedColor: Color,
+) {
+    PARCHMENT(
+        key = "parchment",
+        label = "Parchment Light",
+        iconEmoji = "📜",
+        bgColor = Color(0xFFF6EFE2),
+        cardColor = Color(0xFFFBF6EC),
+        cardBorderColor = Color(0xFFD9CBB2),
+        inkDarkColor = Color(0xFF231E1A),
+        inkMutedColor = Color(0xFF6B6054),
+    ),
+    MIDNIGHT(
+        key = "midnight",
+        label = "Midnight Dark",
+        iconEmoji = "🌙",
+        bgColor = Color(0xFF121721),
+        cardColor = Color(0xFF1D2433),
+        cardBorderColor = Color(0xFF2E384D),
+        inkDarkColor = Color(0xFFF4F6F8),
+        inkMutedColor = Color(0xFFA0AEC0),
+    ),
+    OCEAN(
+        key = "ocean",
+        label = "Ocean Lagoon",
+        iconEmoji = "🌊",
+        bgColor = Color(0xFF0D2534),
+        cardColor = Color(0xFF17374A),
+        cardBorderColor = Color(0xFF2B566D),
+        inkDarkColor = Color(0xFFEBF5FA),
+        inkMutedColor = Color(0xFF8FB3C5),
+    ),
+    TERRACOTTA(
+        key = "terracotta",
+        label = "Warm Desert",
+        iconEmoji = "🏜️",
+        bgColor = Color(0xFF2D1C1B),
+        cardColor = Color(0xFF422A29),
+        cardBorderColor = Color(0xFF684442),
+        inkDarkColor = Color(0xFFFDF6F5),
+        inkMutedColor = Color(0xFFD3A8A2),
+    );
 
     companion object {
         fun fromKey(key: String?): AppThemeStyle = entries.firstOrNull { it.key == key } ?: PARCHMENT
