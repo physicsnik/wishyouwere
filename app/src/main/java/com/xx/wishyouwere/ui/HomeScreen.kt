@@ -215,7 +215,7 @@ fun HomeScreen(
                         modifier = Modifier.clickable { onOpenWalkthrough() },
                     ) {
                         Text(
-                            text = "❓ Help",
+                            text = "❓",
                             style = MaterialTheme.typography.labelSmall,
                             color = InkDark,
                             fontWeight = FontWeight.Bold,
@@ -465,6 +465,53 @@ fun HomeScreen(
                 dismissButton = {
                     TextButton(onClick = { showChallengeDialog = false }) {
                         Text("Cancel", color = InkMuted)
+                    }
+                },
+            )
+        }
+
+        if (showThemeDialog) {
+            AlertDialog(
+                onDismissRequest = { showThemeDialog = false },
+                title = { Text("Select App Theme Style", style = MaterialTheme.typography.headlineSmall, color = InkDark) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        AppThemeStyle.entries.forEach { style ->
+                            val selected = style == currentThemeStyle
+                            Surface(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .clickable {
+                                        onSelectThemeStyle(style)
+                                        showThemeDialog = false
+                                    },
+                                color = if (selected) StampTerracotta else CardPaper,
+                                border = BorderStroke(1.dp, CardBorder),
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Text(
+                                        text = "${style.iconEmoji}  ${style.label}",
+                                        style = MaterialTheme.typography.titleMedium,
+                                        color = if (selected) CardPaper else InkDark,
+                                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                    )
+                                    if (selected) {
+                                        Text("✓", color = CardPaper, fontWeight = FontWeight.Bold)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                confirmButton = {},
+                dismissButton = {
+                    TextButton(onClick = { showThemeDialog = false }) {
+                        Text("Close", color = InkMuted)
                     }
                 },
             )
