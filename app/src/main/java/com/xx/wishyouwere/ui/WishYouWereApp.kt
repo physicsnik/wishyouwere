@@ -22,6 +22,7 @@ import com.xx.wishyouwere.data.PostcardRepository
 import com.xx.wishyouwere.data.WikimediaPhotoRepository
 import com.xx.wishyouwere.ui.components.AdMobBanner
 import com.xx.wishyouwere.ui.theme.ParchmentBg
+import com.xx.wishyouwere.ui.theme.WishYouWereTheme
 import java.time.LocalDate
 
 import androidx.compose.runtime.LaunchedEffect
@@ -127,15 +128,16 @@ fun WishYouWereApp() {
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(currentThemeStyle.bgColor)
-            .systemBarsPadding(),
-    ) {
-        if (adsEnabled) {
-            AdMobBanner()
-        }
+    WishYouWereTheme(themeStyle = currentThemeStyle) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(currentThemeStyle.bgColor)
+                .systemBarsPadding(),
+        ) {
+            if (adsEnabled) {
+                AdMobBanner()
+            }
 
         Box(modifier = Modifier.weight(1f)) {
             when (val s = screen) {
@@ -449,5 +451,6 @@ fun WishYouWereApp() {
             }
         }
     }
+}
 }
 }

@@ -145,9 +145,26 @@ private val VintageTypography = Typography(
 )
 
 @Composable
-fun WishYouWereTheme(content: @Composable () -> Unit) {
+fun WishYouWereTheme(
+    themeStyle: AppThemeStyle = AppThemeStyle.PARCHMENT,
+    content: @Composable () -> Unit,
+) {
+    val dynamicColorScheme = lightColorScheme(
+        primary = StampTerracotta,
+        onPrimary = Color(0xFFFFFBF4),
+        secondary = ForestGreen,
+        onSecondary = Color(0xFFFFFBF4),
+        tertiary = AmberGold,
+        background = themeStyle.bgColor,
+        onBackground = themeStyle.inkDarkColor,
+        surface = themeStyle.cardColor,
+        onSurface = themeStyle.inkDarkColor,
+        surfaceVariant = themeStyle.cardColor,
+        onSurfaceVariant = themeStyle.inkMutedColor,
+        outline = themeStyle.cardBorderColor,
+    )
     MaterialTheme(
-        colorScheme = VintageColorScheme,
+        colorScheme = dynamicColorScheme,
         typography = VintageTypography,
         content = content,
     )

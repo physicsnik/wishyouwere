@@ -200,7 +200,7 @@ fun HomeScreen(
                         modifier = Modifier.clickable { showThemeDialog = true },
                     ) {
                         Text(
-                            text = "🎨 Theme",
+                            text = "🎨",
                             style = MaterialTheme.typography.labelSmall,
                             color = InkDark,
                             fontWeight = FontWeight.Bold,
@@ -475,12 +475,15 @@ fun HomeScreen(
                 onDismissRequest = { showThemeDialog = false },
                 title = { Text("Select App Theme Style", style = MaterialTheme.typography.headlineSmall, color = InkDark) },
                 text = {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
                         AppThemeStyle.entries.forEach { style ->
                             val selected = style == currentThemeStyle
                             Surface(
                                 modifier = Modifier
-                                    .fillMaxWidth()
+                                    .weight(1f)
                                     .clip(RoundedCornerShape(12.dp))
                                     .clickable {
                                         onSelectThemeStyle(style)
@@ -489,20 +492,22 @@ fun HomeScreen(
                                 color = if (selected) StampTerracotta else CardPaper,
                                 border = BorderStroke(1.dp, CardBorder),
                             ) {
-                                Row(
-                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                Column(
+                                    modifier = Modifier.padding(vertical = 12.dp, horizontal = 4.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
                                 ) {
                                     Text(
-                                        text = "${style.iconEmoji}  ${style.label}",
-                                        style = MaterialTheme.typography.titleMedium,
+                                        text = style.iconEmoji,
+                                        style = MaterialTheme.typography.headlineMedium,
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = style.label.split(" ").last(),
+                                        style = MaterialTheme.typography.labelSmall,
                                         color = if (selected) CardPaper else InkDark,
                                         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                                        maxLines = 1,
                                     )
-                                    if (selected) {
-                                        Text("✓", color = CardPaper, fontWeight = FontWeight.Bold)
-                                    }
                                 }
                             }
                         }
